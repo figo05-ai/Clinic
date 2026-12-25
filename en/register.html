@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+
+<head>
+  <meta charset="utf-8">
+  <meta content="width=device-width, initial-scale=1.0" name="viewport">
+  <title>Create Patient Account — Clinic Network</title>
+  <meta name="description" content="Create a patient account with your mobile number or national ID.">
+
+  <link href="assets/img/favicon.png" rel="icon">
+  <link href="assets/img/apple-touch-icon.png" rel="apple-touch-icon">
+
+  <link href="https://fonts.googleapis.com" rel="preconnect">
+  <link href="https://fonts.gstatic.com" rel="preconnect" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&family=Montserrat:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Lato:ital,wght@0,100;0,300;0,400;0,700;0,900;1,100;1,300;1,400;1,700;1,900&display=swap" rel="stylesheet">
+
+  <link href="assets/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+  <link href="assets/vendor/bootstrap-icons/bootstrap-icons.css" rel="stylesheet">
+  <link href="assets/css/app.css" rel="stylesheet">
+</head>
+
+<body class="auth-body" data-page="register">
+
+  <div class="auth-shell">
+
+    <aside class="auth-brand-panel">
+      <a href="index.html" class="auth-logo">
+        <span class="brand-mark"><i class="bi bi-hospital" aria-hidden="true"></i></span>
+        <span>Clinic<small>Network Portal</small></span>
+      </a>
+      <div class="auth-brand-copy">
+        <span class="ui-kicker" style="color:#9cc0ff">Patient registration</span>
+        <h1>Your health record, connected across every hospital.</h1>
+        <p>Create one patient account that works across the whole network. Use your mobile number or national ID — both are unique and link your visits automatically.</p>
+        <ul class="auth-points">
+          <li><i class="bi bi-phone" aria-hidden="true"></i><span>Register with a mobile number, a national ID, or both.</span></li>
+          <li><i class="bi bi-calendar2-check" aria-hidden="true"></i><span>Book available online slots at any hospital in the network.</span></li>
+          <li><i class="bi bi-folder2-open" aria-hidden="true"></i><span>Keep visits, prescriptions, labs and reports in one record.</span></li>
+        </ul>
+      </div>
+      <p class="auth-brand-foot">© 2026 Clinic Network. Prototype registration for demonstration.</p>
+    </aside>
+
+    <main class="auth-main">
+      <div class="auth-card">
+        <div class="auth-card-head">
+          <span class="ui-kicker">New patient</span>
+          <h2>Create your patient account</h2>
+          <p>Enter your details below. You can sign in with either your mobile number or your national ID.</p>
+        </div>
+
+        <div id="registerAlert" aria-live="polite"></div>
+
+        <form id="registerForm" novalidate>
+          <div class="ui-field">
+            <label class="ui-label" for="regName">Full name</label>
+            <input class="ui-input" id="regName" name="name" type="text" autocomplete="name" placeholder="e.g. Sara Ahmed" required>
+            <span class="ui-error" id="nameError" aria-live="polite"></span>
+          </div>
+
+          <div class="ui-field">
+            <label class="ui-label" for="regMobile">Mobile number <span class="ui-optional">(or use national ID below)</span></label>
+            <input class="ui-input" id="regMobile" name="mobile" type="tel" inputmode="numeric" autocomplete="tel" placeholder="01xxxxxxxxx">
+            <span class="ui-error" id="mobileError" aria-live="polite"></span>
+          </div>
+
+          <div class="ui-field">
+            <label class="ui-label" for="regNationalId">National ID <span class="ui-optional">(optional if mobile is set)</span></label>
+            <input class="ui-input" id="regNationalId" name="nationalId" type="text" inputmode="numeric" placeholder="14-digit national ID">
+            <span class="ui-help">At least one identifier is required. Each mobile number and national ID can only be registered once.</span>
+            <span class="ui-error" id="nationalIdError" aria-live="polite"></span>
+          </div>
+
+          <div class="ui-field">
+            <label class="ui-label" for="regPassword">Password</label>
+            <div class="password-wrap">
+              <input class="ui-input" id="regPassword" name="password" type="password" autocomplete="new-password" placeholder="At least 8 characters with letters and numbers" required>
+              <button type="button" class="password-toggle" data-toggle-password="regPassword" aria-label="Show password"><i class="bi bi-eye" aria-hidden="true"></i></button>
+            </div>
+            <span class="ui-error" id="passwordError" aria-live="polite"></span>
+          </div>
+
+          <div class="ui-field">
+            <label class="ui-label" for="regConfirm">Confirm password</label>
+            <div class="password-wrap">
+              <input class="ui-input" id="regConfirm" name="confirm" type="password" autocomplete="new-password" placeholder="Re-enter your password" required>
+              <button type="button" class="password-toggle" data-toggle-password="regConfirm" aria-label="Show password"><i class="bi bi-eye" aria-hidden="true"></i></button>
+            </div>
+            <span class="ui-error" id="confirmError" aria-live="polite"></span>
+          </div>
+
+          <button type="button" class="ui-btn ui-btn-primary ui-btn-block" id="registerSubmit">
+            <i class="bi bi-person-plus"></i> Create Account
+          </button>
+        </form>
+
+        <div class="auth-divider"><span>Already have an account?</span></div>
+        <a href="login.html" class="ui-btn ui-btn-secondary ui-btn-block"><i class="bi bi-box-arrow-in-right"></i> Login</a>
+      </div>
+
+      <a href="index.html" class="auth-back"><i class="bi bi-arrow-left" aria-hidden="true"></i> Back to Home</a>
+    </main>
+
+  </div>
+
+  <script src="assets/js/app.js"></script>
+  <script src="assets/js/auth.js"></script>
+  <script src="assets/js/public.js"></script>
+
+  <script src="assets/js/lang-switch.js"></script>
+
+</body>
+
+</html>

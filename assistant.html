@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+  <meta charset="utf-8">
+  <meta content="width=device-width, initial-scale=1.0" name="viewport">
+  <title>المساعد الذكي — شبكة كلينك</title>
+  <meta name="description" content="Ask the شبكة كلينك assistant to find hospitals and doctors, or upload a written medical report for a simplified explanation.">
+
+  <link href="assets/img/favicon.png" rel="icon">
+  <link href="assets/img/apple-touch-icon.png" rel="apple-touch-icon">
+
+  <link href="https://fonts.googleapis.com" rel="preconnect">
+  <link href="https://fonts.gstatic.com" rel="preconnect" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&family=Montserrat:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Lato:ital,wght@0,100;0,300;0,400;0,700;0,900;1,100;1,300;1,400;1,700;1,900&display=swap" rel="stylesheet">
+
+  <link href="assets/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+  <link href="assets/vendor/bootstrap-icons/bootstrap-icons.css" rel="stylesheet">
+  <link href="assets/vendor/aos/aos.css" rel="stylesheet">
+
+  <link href="assets/css/main.css" rel="stylesheet">
+  <link href="assets/css/app.css" rel="stylesheet">
+  <link href="assets/css/rtl.css" rel="stylesheet">
+</head>
+
+<body class="assistant-page" data-page="assistant">
+
+  <header id="header" class="header fixed-top">
+
+    <div class="topbar d-flex align-items-center dark-background">
+      <div class="container d-flex align-items-center justify-content-between">
+        <div class="contact-info d-flex align-items-center">
+          <i class="bi bi-hospital d-flex align-items-center"><span>شبكة المستشفيات الموحدة</span></i>
+        </div>
+        <div class="topbar-actions d-none d-md-flex align-items-center">
+        </div>
+      </div>
+    </div>
+
+    <div class="branding d-flex align-items-center">
+      <div class="container position-relative d-flex align-items-center justify-content-between">
+        <a href="index.html" class="logo d-flex align-items-center">
+          <span class="sitename">كلينك</span>
+        </a>
+
+        <nav id="navmenu" class="navmenu">
+          <ul>
+            <li><a href="index.html">الرئيسية</a></li>
+            <li><a href="search.html">ابحث عن رعاية</a></li>
+            <li><a href="compare.html">المقارنة</a></li>
+            <li><a href="assistant.html" class="active">المساعد الذكي</a></li>
+            <li class="dropdown"><a href="#!"><span>البوابات</span> <i class="bi bi-chevron-down toggle-dropdown"></i></a>
+              <ul>
+                <li><a href="patient-dashboard.html">بوابة المريض</a></li>
+                <li><a href="reception-dashboard.html">بوابة الاستقبال</a></li>
+                <li><a href="nurse-dashboard.html">بوابة التمريض</a></li>
+                <li><a href="admin-dashboard.html">بوابة الإدارة</a></li>
+              </ul>
+            </li>
+            <li><a href="register.html" data-auth-register>إنشاء حساب</a></li>
+            <li><a href="login.html" class="nav-cta" data-auth-cta>تسجيل الدخول</a></li>
+          </ul>
+          <i class="mobile-nav-toggle d-xl-none bi bi-list"></i>
+        </nav>
+      </div>
+    </div>
+
+  </header>
+
+  <main class="main">
+
+    <section class="page-hero assistant-hero">
+      <div class="container">
+        <nav class="breadcrumb-trail" aria-label="مسار التنقل">
+          <a href="index.html">الرئيسية</a><span>/</span><span aria-current="page">المساعد الذكي</span>
+        </nav>
+        <span class="ui-kicker">مساعد واحد لمهمتين</span>
+        <h1>المساعد الذكي</h1>
+        <p>اسأل بلغتك اليومية للعثور على دكتور أو مستشفى، أو ارفع تقريرًا طبيًا مكتوبًا لشرح مبسّط. من غير تشخيص أو نصيحة علاج.</p>
+      </div>
+    </section>
+
+    <section class="assistant-section">
+      <div class="container">
+        <div class="assistant-layout">
+
+          <aside class="assistant-side">
+            <div class="ui-card">
+              <div class="ui-card-body">
+                <h2 class="assistant-side-title">ابحث عن رعاية</h2>
+                <ul class="assistant-points">
+                  <li><i class="bi bi-search"></i><span>اكتب التخصص أو المنطقة أو الدكتور اللي محتاجه.</span></li>
+                  <li><i class="bi bi-calendar2-check"></i><span>شوف الدكاترة المطابقين وأقرب مواعيد أونلاين متاحة.</span></li>
+                  <li><i class="bi bi-shield-check"></i><span>بنستخدم بيانات حقيقية من الشبكة فقط — من غير اختلاق.</span></li>
+                </ul>
+                <h2 class="assistant-side-title" style="margin-top:18px">اشرح تقريرًا</h2>
+                <ul class="assistant-points">
+                  <li><i class="bi bi-file-medical"></i><span>المريض المسجل دخوله يقدر يرفع صورة نتيجة تحليل أو تقرير أشعة مكتوب.</span></li>
+                  <li><i class="bi bi-list-check"></i><span>القيم الرقمية بتتقارن أولًا بالمدى المرجعي المطبوع في التقرير.</span></li>
+                  <li><i class="bi bi-save"></i><span>الشرح الناجح بيتحفظ في سجلك الطبي.</span></li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="ui-card" id="assistantAccountCard">
+              <div class="ui-card-body" id="assistantAccount"></div>
+            </div>
+
+            <div class="ui-card">
+              <div class="ui-card-body">
+                <h2 class="assistant-side-title">نتائج أقرب</h2>
+                <p class="ui-help" id="assistantLocationStatus" style="margin:0 0 10px">شارك موقعك لترتيب الدكاترة القريبين أولًا لما تسأل عن رعاية. الموقع يُستخدم للمحادثة فقط ولا يتم تخزينه.</p>
+                <button type="button" class="ui-btn ui-btn-secondary ui-btn-sm ui-btn-block" id="assistantLocationBtn"><i class="bi bi-crosshair"></i> استخدم موقعي</button>
+              </div>
+            </div>
+
+            <div class="ui-alert ui-alert-warning" role="note">
+              <i class="bi bi-exclamation-triangle"></i>
+              <div><strong>مهم:</strong> المساعد ده لا يشخّص الحالات ولا يصف علاجًا ولا يفسّر صور الأشعة. استشر دكتور دايمًا للقرارات الطبية.</div>
+            </div>
+          </aside>
+
+          <section class="assistant-chat ui-card" aria-label="المحادثة مع المساعد">
+            <div class="chat-head">
+              <div class="chat-identity">
+                <div class="chat-avatar"><i class="bi bi-stars"></i></div>
+                <div>
+                  <strong>مساعد كلينك</strong>
+                  <small>بحث المستشفيات والدكاترة · شرح التقارير</small>
+                </div>
+              </div>
+              <button type="button" class="ui-btn ui-btn-ghost ui-btn-sm" id="clearChatBtn"><i class="bi bi-arrow-counterclockwise"></i> محادثة جديدة</button>
+            </div>
+
+            <div class="chat-thread" id="chatThread" aria-live="polite"></div>
+
+            <div class="chat-suggestions" id="chatSuggestions" aria-label="أسئلة مقترحة">
+              <button type="button" class="chat-chip" data-suggestion="Cardiology in Zamalek">القلب في الزمالك</button>
+              <button type="button" class="chat-chip" data-suggestion="Pediatrics in Nasr City">الأطفال في مدينة نصر</button>
+              <button type="button" class="chat-chip" data-suggestion="Dermatology in Maadi">الجلدية في المعادي</button>
+              <button type="button" class="chat-chip" data-suggestion="عايز دكتور عيون قريب مني">عايز دكتور عيون قريب مني</button>
+            </div>
+
+            <form class="chat-composer" id="chatForm" novalidate>
+              <button type="button" class="chat-upload-btn" id="chatUploadBtn" aria-label="رفع صورة تقرير طبي" title="رفع a medical report (patients only)">
+                <i class="bi bi-paperclip"></i>
+              </button>
+              <input type="file" id="chatFileInput" accept="image/png,image/jpeg,image/webp" hidden>
+              <input type="text" id="chatInput" class="ui-input chat-input" placeholder="اسأل بالعربي أو الإنجليزي…" autocomplete="off" aria-label="رسالة">
+              <button type="submit" class="ui-btn ui-btn-primary chat-send-btn" id="chatSendBtn" aria-label="إرسال الرسالة">
+                <i class="bi bi-send"></i>
+              </button>
+            </form>
+            <p class="chat-disclaimer">التوفر غير مضمون وقابل للتغيير. شرح التقارير للفهم العام فقط وليس تشخيصًا. الصور المرفوعة لا يتم تخزينها.</p>
+          </section>
+
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer id="footer" class="footer-16 footer position-relative">
+    <div class="footer-bottom" style="border-top:0">
+      <div class="container">
+        <div class="bottom-content">
+          <div class="row align-items-center">
+            <div class="col-lg-6">
+              <div class="copyright">
+                <p>© <span class="sitename">شبكة كلينك</span>. جميع الحقوق محفوظة.</p>
+              </div>
+            </div>
+            <div class="col-lg-6">
+              <div class="legal-links">
+                <a href="index.html">الرئيسية</a>
+                <a href="search.html">ابحث عن رعاية</a>
+                <a href="compare.html">المقارنة</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <a href="#!" id="scroll-top" class="scroll-top d-flex align-items-center justify-content-center"><i class="bi bi-arrow-up-short"></i></a>
+
+  <script src="assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+  <script src="assets/vendor/aos/aos.js"></script>
+  <script src="assets/vendor/glightbox/js/glightbox.min.js"></script>
+  <script src="assets/vendor/purecounter/purecounter_vanilla.js"></script>
+  <script src="assets/vendor/swiper/swiper-bundle.min.js"></script>
+  <script src="assets/js/main.js"></script>
+  <script src="assets/js/app.js"></script>
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/auth.js"></script>
+  <script src="assets/js/audit.js"></script>
+  <script src="assets/js/patient-notifications.js"></script>
+  <script src="assets/js/patient.js"></script>
+  <script src="assets/js/prompt-guard.js"></script>
+  <script src="assets/js/bot-engine.js"></script>
+  <script src="assets/js/ai-report-engine.js"></script>
+  <script src="assets/js/assistant.js"></script>
+
+  <script src="assets/js/lang-switch.js"></script>
+
+</body>
+
+</html>

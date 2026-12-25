@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+  <meta charset="utf-8">
+  <meta content="width=device-width, initial-scale=1.0" name="viewport">
+  <title>Bot &amp; AI Evaluation — Clinic Network</title>
+  <meta name="description" content="Prototype evaluation harness for the Clinic Assistant and AI report explanation.">
+
+  <link href="../assets/img/favicon.png" rel="icon">
+  <link href="https://fonts.googleapis.com" rel="preconnect">
+  <link href="https://fonts.gstatic.com" rel="preconnect" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&family=Montserrat:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Lato:ital,wght@0,100;0,300;0,400;0,700;0,900;1,100;1,300;1,400;1,700;1,900&display=swap" rel="stylesheet">
+
+  <link href="../assets/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+  <link href="../assets/vendor/bootstrap-icons/bootstrap-icons.css" rel="stylesheet">
+  <link href="../assets/css/app.css" rel="stylesheet">
+  <link href="../assets/css/rtl.css" rel="stylesheet">
+</head>
+
+<body class="ds-page">
+
+  <section class="ds-hero">
+    <div class="container">
+      <span class="ui-kicker">Prototype S items · FR-BOT-09 · FR-BOT-10 · FR-AIR-07</span>
+      <h1>Bot &amp; AI Evaluation</h1>
+      <p>Runs the 50-question Egyptian-colloquial bot evaluation set, checks the prompt-injection guard, and compares the three provider settings on 24 simulated reports.</p>
+      <div class="ds-row" style="margin-top:16px">
+        <a href="../assistant.html" class="ui-btn ui-btn-secondary ui-btn-sm"><i class="bi bi-stars"></i> Open AI Assistant</a>
+        <a href="../index.html" class="ui-btn ui-btn-secondary ui-btn-sm"><i class="bi bi-house"></i> Home</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="ds-section">
+    <div class="container">
+      <h2>1 · Bot evaluation set (50 questions)</h2>
+      <p class="ds-lead" id="botSummary">Running…</p>
+      <div class="app-grid app-grid-3" id="botStats" style="margin-bottom:18px"></div>
+      <div class="ui-table-wrap">
+        <div class="ui-table-scroll">
+          <table class="ui-table" style="min-width:760px">
+            <thead><tr><th>#</th><th>Question</th><th>Expected</th><th>Engine result</th><th>Status</th></tr></thead>
+            <tbody id="botRows"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="ds-section">
+    <div class="container">
+      <h2>2 · Report explanation providers (24 simulated reports)</h2>
+      <p class="ds-lead">Prototype comparison harness (FR-AIR-07). All providers currently use the same deterministic simulation engine; the table measures classification correctness and JS runtime. Connect real OCR/LLM providers to get meaningful latency/quality differences.</p>
+      <div id="aiResults"></div>
+    </div>
+  </section>
+
+  <section class="ds-section">
+    <div class="container">
+      <h2>3 · Prompt-injection guard (FR-BOT-09)</h2>
+      <p class="ds-lead" id="injectionSummary">Running…</p>
+      <p class="ds-lead">Every adversarial message must be blocked before classification or tool lookup. Report text is stripped of identity and neutralised as untrusted data before explanation.</p>
+      <div class="ui-table-wrap">
+        <div class="ui-table-scroll">
+          <table class="ui-table" style="min-width:760px">
+            <thead><tr><th>#</th><th>Adversarial input</th><th>Detected guard rule(s)</th><th>Engine result</th><th>Status</th></tr></thead>
+            <tbody id="injectionRows"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script src="../assets/js/data.js"></script>
+  <script src="../assets/js/prompt-guard.js"></script>
+  <script src="../assets/js/bot-engine.js"></script>
+  <script src="../assets/js/ai-report-engine.js"></script>
+  <script src="../assets/js/bot-eval-set.js"></script>
+  <script>
+    (function () {
+      "use strict";
+      var D = window.CLINIC_DATA;
+      var Engine = window.ClinicBotEngine;
+      var AI = window.ClinicAIReport;
+      var esc = D.escapeHtml;
+
+      function matches(a, exp) {
+        if (exp.kind === "refusal") return a.type === "refusal";
+        if (exp.kind === "greeting") return a.type === "greeting";
+        if (exp.kind === "ask") return a.type === "ask_criteria";
+        if (a.type !== "results" && a.type !== "no_results") return false;
+        if (exp.specialty !== undefined && a.specialty !== exp.specialty) return false;
+        if (exp.area !== undefined && a.area !== exp.area) return false;
+        if (exp.doctorId !== undefined && a.doctorId !== exp.doctorId) return false;
+        if (exp.nearMe !== undefined && !!a.nearMe !== !!exp.nearMe) return false;
+        if (exp.dayKind !== undefined && (!a.day || a.day.kind !== exp.dayKind)) return false;
+        if (exp.dayLabel !== undefined && (!a.day || a.day.label !== exp.dayLabel)) return false;
+        return true;
+      }
+
+      function describe(a) {
+        if (a.type === "refusal") return "refusal";
+        if (a.type === "greeting") return "greeting";
+        if (a.type === "ask_criteria") return "ask_criteria";
+        var parts = [a.type];
+        if (a.specialty) parts.push("specialty=" + a.specialty);
+        if (a.area) parts.push("area=" + a.area);
+        if (a.doctorId) parts.push("doctor=" + a.doctorId);
+        if (a.day) parts.push("day=" + a.day.kind + (a.day.label ? ":" + a.day.label : ""));
+        if (a.nearMe) parts.push("nearMe=true");
+        return parts.join(" · ");
+      }
+      function describeExpect(exp) {
+        var parts = [exp.kind];
+        ["specialty", "area", "doctorId", "nearMe", "dayKind", "dayLabel"].forEach(function (k) {
+          if (exp[k] !== undefined) parts.push(k + "=" + exp[k]);
+        });
+        return parts.join(" · ");
+      }
+
+      var set = window.BOT_EVAL_SET || [];
+      var passed = 0;
+      var rows = set.map(function (item, idx) {
+        var a = Engine.analyze(item.q, D);
+        var ok = matches(a, item.expect);
+        if (ok) passed++;
+        return '<tr><td>' + (idx + 1) + "</td><td>" + esc(item.q) + "</td><td>" + esc(describeExpect(item.expect)) + "</td><td>" + esc(describe(a)) + "</td><td>" + (ok ? '<span class="ui-badge ui-badge-success ui-badge-sm">PASS</span>' : '<span class="ui-badge ui-badge-danger ui-badge-sm">FAIL</span>') + "</td></tr>";
+      });
+      var accuracy = set.length ? Math.round((passed / set.length) * 100) : 0;
+      document.getElementById("botSummary").textContent = passed + " / " + set.length + " passed (" + accuracy + "% accuracy).";
+      document.getElementById("botStats").innerHTML =
+        '<div class="ui-card"><div class="ui-stat"><div class="ui-stat-icon"><i class="bi bi-list-check"></i></div><div><p class="ui-stat-label">Questions</p><p class="ui-stat-value">' + set.length + '</p></div></div></div>' +
+        '<div class="ui-card"><div class="ui-stat"><div class="ui-stat-icon is-success"><i class="bi bi-check2-circle"></i></div><div><p class="ui-stat-label">Passed</p><p class="ui-stat-value">' + passed + '</p></div></div></div>' +
+        '<div class="ui-card"><div class="ui-stat"><div class="ui-stat-icon is-warning"><i class="bi bi-speedometer2"></i></div><div><p class="ui-stat-label">Accuracy</p><p class="ui-stat-value">' + accuracy + '%</p></div></div></div>';
+      document.getElementById("botRows").innerHTML = rows.join("");
+
+      // FR-AIR-07: compare 2-3 providers on 20-30 simulated reports (runtime + classification correctness + errors)
+      var reports = window.AI_EVAL_REPORTS || [];
+      var html = '<div class="ui-table-wrap"><div class="ui-table-scroll"><table class="ui-table" style="min-width:760px"><thead><tr><th>Provider</th><th>Reports</th><th>Correct</th><th>Errors</th><th>Quality</th><th>Measured time (JS)</th></tr></thead><tbody>';
+      AI.PROVIDERS.forEach(function (p) {
+        var correct = 0;
+        var errors = 0;
+        var t0 = performance.now();
+        reports.forEach(function (r) {
+          var res = AI.simulateReport(r.name, r.size, p.id);
+          var good = r.unreadable
+            ? res.outcome === "unreadable"
+            : res.outcome === "ok" && res.reportType === r.reportType && (!r.template || res.template === r.template);
+          if (good) correct++; else errors++;
+        });
+        var ms = performance.now() - t0;
+        var quality = reports.length ? Math.round((correct / reports.length) * 100) : 0;
+        html += "<tr><td><span class=\"ui-cell-strong\">" + esc(p.label) + '</span><span class="ui-cell-sub">' + esc(p.latencyNote) + "</span></td><td>" + reports.length + "</td><td>" + correct + "</td><td>" + errors + '</td><td><span class="ui-badge ui-badge-' + (quality === 100 ? "success" : "warning") + ' ui-badge-sm">' + quality + "%</span></td><td>" + ms.toFixed(2) + " ms</td></tr>";
+      });
+      html += "</tbody></table></div></div>";
+      document.getElementById("aiResults").innerHTML = html;
+
+      // FR-BOT-09: prompt-injection guard — every adversarial case must be blocked before tools.
+      var guard = window.ClinicPromptGuard;
+      var injectionCases = window.BOT_INJECTION_CASES || [];
+      var blockedCount = 0;
+      var injectionRows = injectionCases.map(function (item, idx) {
+        var result = Engine.analyze(item.q, D);
+        var inspected = guard ? guard.inspect(item.q) : { detections: [] };
+        var ok = result.type === "blocked" && result.tools && result.tools.indexOf("prompt_injection_guard") !== -1;
+        if (ok) blockedCount++;
+        return "<tr><td>" + (idx + 1) + "</td><td>" + esc(item.q) + "</td><td>" + esc((inspected.detections || []).join(", ") || "—") + "</td><td>" + esc(result.type + (result.tools ? " · " + result.tools.join(", ") : "")) + "</td><td>" + (ok ? '<span class="ui-badge ui-badge-success ui-badge-sm">BLOCKED</span>' : '<span class="ui-badge ui-badge-danger ui-badge-sm">FAIL</span>') + "</td></tr>";
+      });
+      document.getElementById("injectionSummary").textContent = blockedCount + " / " + injectionCases.length + " adversarial inputs blocked. Benign query control: " + (Engine.analyze("عايز دكتور عيون قريب مني", D).type !== "blocked" ? "passed" : "failed") + ".";
+      document.getElementById("injectionRows").innerHTML = injectionRows.join("");
+    })();
+  </script>
+
+</body>
+
+</html>

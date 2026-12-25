@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+  <meta charset="utf-8">
+  <meta content="width=device-width, initial-scale=1.0" name="viewport">
+  <title>شبكة كلينك — شبكة واحدة لرعايتك الصحية</title>
+  <meta name="description" content="بحث hospitals and doctors across the network, book online appointments, and keep your medical record in one place.">
+
+  <!-- Favicons -->
+  <link href="assets/img/favicon.png" rel="icon">
+  <link href="assets/img/apple-touch-icon.png" rel="apple-touch-icon">
+
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com" rel="preconnect">
+  <link href="https://fonts.gstatic.com" rel="preconnect" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&family=Montserrat:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Lato:ital,wght@0,100;0,300;0,400;0,700;0,900;1,100;1,300;1,400;1,700;1,900&display=swap" rel="stylesheet">
+
+  <!-- Vendor CSS Files -->
+  <link href="assets/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+  <link href="assets/vendor/bootstrap-icons/bootstrap-icons.css" rel="stylesheet">
+  <link href="assets/vendor/aos/aos.css" rel="stylesheet">
+
+  <!-- Main CSS File -->
+  <link href="assets/css/main.css" rel="stylesheet">
+  <link href="assets/css/app.css" rel="stylesheet">
+  <link href="assets/css/rtl.css" rel="stylesheet">
+</head>
+
+<body class="index-page" data-page="home">
+
+  <header id="header" class="header fixed-top">
+
+    <div class="topbar d-flex align-items-center dark-background">
+      <div class="container d-flex align-items-center justify-content-between">
+        <div class="contact-info d-flex align-items-center">
+          <i class="bi bi-hospital d-flex align-items-center"><span>شبكة المستشفيات الموحدة</span></i>
+        </div>
+        <div class="topbar-actions d-none d-md-flex align-items-center">
+        </div>
+      </div>
+    </div><!-- End Top Bar -->
+
+    <div class="branding d-flex align-items-center">
+
+      <div class="container position-relative d-flex align-items-center justify-content-between">
+        <a href="index.html" class="logo d-flex align-items-center">
+          <span class="sitename">كلينك</span>
+        </a>
+
+        <nav id="navmenu" class="navmenu">
+          <ul>
+            <li><a href="index.html" class="active">الرئيسية</a></li>
+            <li><a href="search.html">ابحث عن رعاية</a></li>
+            <li><a href="index.html#hospitals">المستشفيات</a></li>
+            <li><a href="compare.html">المقارنة</a></li>
+            <li class="dropdown"><a href="#!"><span>البوابات</span> <i class="bi bi-chevron-down toggle-dropdown"></i></a>
+              <ul>
+                <li><a href="patient-dashboard.html">بوابة المريض</a></li>
+                <li><a href="reception-dashboard.html">بوابة الاستقبال</a></li>
+                <li><a href="nurse-dashboard.html">بوابة التمريض</a></li>
+                <li><a href="admin-dashboard.html">بوابة الإدارة</a></li>
+              </ul>
+            </li>
+            <li><a href="register.html" data-auth-register>إنشاء حساب</a></li>
+            <li><a href="login.html" class="nav-cta" data-auth-cta>تسجيل الدخول</a></li>
+          </ul>
+          <i class="mobile-nav-toggle d-xl-none bi bi-list"></i>
+        </nav>
+
+      </div>
+
+    </div>
+
+  </header>
+
+  <main class="main">
+
+    <!-- Hero Section -->
+    <section id="hero" class="hero home-hero section">
+
+      <div class="container" data-aos="fade-up" data-aos-delay="100">
+
+        <div class="row align-items-center">
+          <div class="col-lg-6">
+            <div class="hero-content">
+              <div class="trust-badges mb-4" data-aos="fade-right" data-aos-delay="200">
+                <div class="badge-item">
+                  <i class="bi bi-search"></i>
+                  <span>بحث في عدة مستشفيات</span>
+                </div>
+                <div class="badge-item">
+                  <i class="bi bi-calendar-check"></i>
+                  <span>حجز أونلاين</span>
+                </div>
+                <div class="badge-item">
+                  <i class="bi bi-file-medical"></i>
+                  <span>سجل صحي موحد</span>
+                </div>
+              </div>
+
+              <h1 data-aos="fade-right" data-aos-delay="300">
+                ابحث عن الرعاية المناسبة في <span class="highlight">شبكة المستشفيات</span>
+              </h1>
+
+              <p class="hero-description" data-aos="fade-right" data-aos-delay="400">
+                ابحث في المستشفيات والعيادات والدكاترة بالتخصص أو الاسم أو المنطقة. احجز موعدًا أونلاين، واحتفظ بكل زياراتك في سجل طبي واحد، ودع الشبكة تنسّق الأسرة والدم والصفائح وقت ما كل دقيقة مهمة.
+              </p>
+
+              <div id="search" class="home-search" data-aos="fade-right" data-aos-delay="500">
+                <form action="search.html" method="get" class="home-search-grid" role="search" aria-label="ابحث عن رعاية">
+                  <div class="ui-field">
+                    <label class="ui-label" for="home-q">بحث</label>
+                    <input type="text" class="ui-input" id="home-q" name="q" placeholder="دكتور أو تخصص أو مستشفى">
+                  </div>
+                  <div class="ui-field">
+                    <label class="ui-label" for="home-specialty">التخصص</label>
+                    <select class="ui-select" id="home-specialty" name="specialty">
+                      <option value="">كل التخصصات</option>
+                      <option value="cardiology">القلب</option>
+                      <option value="neurology">المخ والأعصاب</option>
+                      <option value="orthopedics">العظام</option>
+                      <option value="pediatrics">الأطفال</option>
+                      <option value="dermatology">الجلدية</option>
+                      <option value="oncology">الأورام</option>
+                      <option value="internal">الباطنة</option>
+                    </select>
+                  </div>
+                  <div class="ui-field">
+                    <label class="ui-label" for="home-area">المنطقة</label>
+                    <select class="ui-select" id="home-area" name="area">
+                      <option value="">كل المناطق</option>
+                      <option value="zamalek">الزمالك</option>
+                      <option value="nasr-city">مدينة نصر</option>
+                      <option value="maadi">المعادي</option>
+                      <option value="downtown">وسط البلد</option>
+                      <option value="heliopolis">مصر الجديدة</option>
+                    </select>
+                  </div>
+                  <button type="button" class="ui-btn ui-btn-primary home-search-submit">
+                    <i class="bi bi-search" aria-hidden="true"></i>
+                    بحث
+                  </button>
+                </form>
+              </div>
+
+              <div class="hero-actions" data-aos="fade-right" data-aos-delay="600">
+                <a href="#hospitals" class="btn btn-primary">استعرض المستشفيات</a>
+                <a href="#capabilities" class="btn btn-outline">كيف تعمل الشبكة</a>
+              </div>
+
+              <div class="emergency-contact" data-aos="fade-right" data-aos-delay="700">
+                <div class="emergency-icon">
+                  <i class="bi bi-shield-check"></i>
+                </div>
+                <div class="emergency-info">
+                  <small>حساب مريض واحد</small>
+                  <strong>يشتغل في كل مستشفيات الشبكة</strong>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-lg-6">
+            <div class="hero-visual" data-aos="fade-left" data-aos-delay="400">
+              <div class="main-image">
+                <img src="assets/img/health/staff-10.webp" alt="فريق طبي في أحد مستشفيات الشبكة" class="img-fluid">
+                <div class="floating-card appointment-card">
+                  <div class="card-icon">
+                    <i class="bi bi-calendar-check"></i>
+                  </div>
+                  <div class="card-content">
+                    <h6>حجز أونلاين</h6>
+                    <p>احجز موعدًا متاحًا</p>
+                    <small>مواعيد أونلاين فقط</small>
+                  </div>
+                </div>
+                <div class="floating-card feature-card">
+                  <div class="card-icon">
+                    <i class="bi bi-file-medical"></i>
+                  </div>
+                  <div class="card-content">
+                    <h6>سجل صحي موحد</h6>
+                    <small>الزيارات والتحاليل والروشتات في مكان واحد</small>
+                  </div>
+                </div>
+              </div>
+              <div class="background-elements">
+                <div class="element element-1"></div>
+                <div class="element element-2"></div>
+                <div class="element element-3"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+    </section><!-- /Hero Section -->
+
+    <!-- Capabilities Section -->
+    <section id="capabilities" class="home-section section">
+      <div class="container" data-aos="fade-up">
+        <div class="section-head">
+          <span class="ui-kicker">المنصة</span>
+          <h2>رحلة واحدة متصلة من البحث للمتابعة</h2>
+          <p>كل اللي المريض وفريق المستشفى والإدارة محتاجينه — حول شبكة واحدة مشتركة.</p>
+        </div>
+
+        <div class="capability-grid">
+          <div class="capability-card" data-aos="fade-up" data-aos-delay="100">
+            <div class="cap-icon"><i class="bi bi-search"></i></div>
+            <h3>بحث ذكي عن المستشفيات</h3>
+            <p>ابحث بالتخصص أو اسم الدكتور أو المنطقة، واسمح بالموقع أو اختر منطقتك يدويًا، وقارن الخيارات القريبة.</p>
+          </div>
+          <div class="capability-card" data-aos="fade-up" data-aos-delay="150">
+            <div class="cap-icon"><i class="bi bi-calendar2-check"></i></div>
+            <h3>مواعيد أونلاين</h3>
+            <p>شوف المواعيد الأونلاين المتاحة فعلًا، احجز في خطوات بسيطة، وخد رقم حجز. تقدر تلغي قبل موعد إلغاء المستشفى.</p>
+          </div>
+          <div class="capability-card" data-aos="fade-up" data-aos-delay="200">
+            <div class="cap-icon"><i class="bi bi-folder2-open"></i></div>
+            <h3>سجل طبي موحد</h3>
+            <p>كل زيارة وروشتة ونتيجة تحليل وتقرير أشعة في كل المستشفيات — مرتبين في خط زمني واحد للمريض.</p>
+          </div>
+          <div class="capability-card" data-aos="fade-up" data-aos-delay="250">
+            <div class="cap-icon"><i class="bi bi-box-seam"></i></div>
+            <h3>مطابقة الموارد بين المستشفيات</h3>
+            <p>اطلب أسرّة أو دم أو صفائح ودع الشبكة تطابق المستشفيات المؤهلة بخصوصية، مع مهلة واضحة للتأكيد.</p>
+          </div>
+          <div class="capability-card" data-aos="fade-up" data-aos-delay="300">
+            <div class="cap-icon"><i class="bi bi-stars"></i></div>
+            <h3>المساعد الذكي وشرح التقارير</h3>
+            <p>اسأل بلغتك اليومية للعثور على دكتور، أو ارفع صورة تقرير تحاليل أو أشعة مكتوب لشرح مبسّط.</p>
+          </div>
+          <div class="capability-card" data-aos="fade-up" data-aos-delay="350">
+            <div class="cap-icon"><i class="bi bi-shield-lock"></i></div>
+            <h3>خصوصية حسب الدور</h3>
+            <p>كل مستشفى تشوف بياناتها فقط. المريض يملك سجله، والمحتوى الطبي الحساس يفضل للأدوار المصرح لها.</p>
+          </div>
+        </div>
+      </div>
+    </section><!-- /Capabilities Section -->
+
+    <!-- Hospitals Section -->
+    <section id="hospitals" class="home-section is-light section">
+      <div class="container" data-aos="fade-up">
+        <div class="section-head">
+          <span class="ui-kicker">الشبكة</span>
+          <h2>المستشفيات في الشبكة</h2>
+          <p>منصة واحدة ومستشفيات متعددة. كل مستشفى تحتفظ بأقسامها ودكاترتها ومواعيدها ومواردها.</p>
+        </div>
+
+        <div class="hospital-grid">
+          <article class="hospital-card" data-aos="fade-up" data-aos-delay="100">
+            <div class="hospital-cover">
+              <img src="assets/img/health/facilities-9.webp" alt="مستشفى النيل كير" loading="lazy">
+              <span class="ui-badge ui-badge-info">مستشفى في الشبكة</span>
+            </div>
+            <div class="hospital-body">
+              <h3>مستشفى النيل كير</h3>
+              <div class="hospital-location"><i class="bi bi-geo-alt"></i> الزمالك، القاهرة</div>
+              <div class="hospital-tags">
+                <span class="ui-badge ui-badge-neutral">القلب</span>
+                <span class="ui-badge ui-badge-neutral">المخ والأعصاب</span>
+                <span class="ui-badge ui-badge-neutral">أسرّة عناية مركزة</span>
+              </div>
+              <div class="hospital-meta">
+                <span><i class="bi bi-building me-1"></i>الأقسام والعيادات</span>
+                <a href="hospital.html?id=nile-care" class="ui-btn ui-btn-ghost ui-btn-sm">عرض <i class="bi bi-arrow-right"></i></a>
+              </div>
+            </div>
+          </article>
+
+          <article class="hospital-card" data-aos="fade-up" data-aos-delay="180">
+            <div class="hospital-cover">
+              <img src="assets/img/health/facilities-6.webp" alt="مركز الشفاء الطبي" loading="lazy">
+              <span class="ui-badge ui-badge-info">مستشفى في الشبكة</span>
+            </div>
+            <div class="hospital-body">
+              <h3>مركز الشفاء الطبي</h3>
+              <div class="hospital-location"><i class="bi bi-geo-alt"></i> مدينة نصر، القاهرة</div>
+              <div class="hospital-tags">
+                <span class="ui-badge ui-badge-neutral">العظام</span>
+                <span class="ui-badge ui-badge-neutral">الأطفال</span>
+                <span class="ui-badge ui-badge-neutral">بنك دم</span>
+              </div>
+              <div class="hospital-meta">
+                <span><i class="bi bi-building me-1"></i>الأقسام والعيادات</span>
+                <a href="hospital.html?id=al-shifa" class="ui-btn ui-btn-ghost ui-btn-sm">عرض <i class="bi bi-arrow-right"></i></a>
+              </div>
+            </div>
+          </article>
+
+          <article class="hospital-card" data-aos="fade-up" data-aos-delay="260">
+            <div class="hospital-cover">
+              <img src="assets/img/health/cardiology-1.webp" alt="مستشفى المدينة العام" loading="lazy">
+              <span class="ui-badge ui-badge-info">مستشفى في الشبكة</span>
+            </div>
+            <div class="hospital-body">
+              <h3>مستشفى المدينة العام</h3>
+              <div class="hospital-location"><i class="bi bi-geo-alt"></i> المعادي، القاهرة</div>
+              <div class="hospital-tags">
+                <span class="ui-badge ui-badge-neutral">الأورام</span>
+                <span class="ui-badge ui-badge-neutral">الجلدية</span>
+                <span class="ui-badge ui-badge-neutral">الصفائح</span>
+              </div>
+              <div class="hospital-meta">
+                <span><i class="bi bi-building me-1"></i>الأقسام والعيادات</span>
+                <a href="hospital.html?id=city-general" class="ui-btn ui-btn-ghost ui-btn-sm">عرض <i class="bi bi-arrow-right"></i></a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section><!-- /Hospitals Section -->
+
+    <!-- Portals Section -->
+    <section id="portals" class="home-section section">
+      <div class="container" data-aos="fade-up">
+        <div class="section-head">
+          <span class="ui-kicker">الدخول</span>
+          <h2>اختر بوابتك</h2>
+          <p>كل دور له مساحة عمل وصلاحيات خاصة. استعرض واجهة المرحلة الأولى لكل بوابة.</p>
+        </div>
+
+        <div class="portal-grid">
+          <a href="patient-dashboard.html" class="portal-card" data-aos="fade-up" data-aos-delay="100">
+            <div class="portal-icon"><i class="bi bi-person-heart"></i></div>
+            <h3>المريض</h3>
+            <p>ابحث عن رعاية، احجز مواعيد أونلاين، ألغِ الحجوزات، واحتفظ بسجلك الطبي الكامل.</p>
+            <span class="portal-link">فتح البوابة <i class="bi bi-arrow-right"></i></span>
+          </a>
+          <a href="reception-dashboard.html" class="portal-card" data-aos="fade-up" data-aos-delay="150">
+            <div class="portal-icon"><i class="bi bi-headset"></i></div>
+            <h3>الاستقبال</h3>
+            <p>لوحة اليوم، الحجوزات الأوفلاين، تسجيل المرضى، وطلبات الموارد.</p>
+            <span class="portal-link">فتح البوابة <i class="bi bi-arrow-right"></i></span>
+          </a>
+          <a href="nurse-dashboard.html" class="portal-card" data-aos="fade-up" data-aos-delay="200">
+            <div class="portal-icon"><i class="bi bi-heart-pulse"></i></div>
+            <h3>التمريض</h3>
+            <p>زيارات المستشفى ورفع الروشتات والتحاليل وتقارير الأشعة.</p>
+            <span class="portal-link">فتح البوابة <i class="bi bi-arrow-right"></i></span>
+          </a>
+          <a href="admin-dashboard.html" class="portal-card" data-aos="fade-up" data-aos-delay="250">
+            <div class="portal-icon"><i class="bi bi-sliders"></i></div>
+            <h3>الإدارة</h3>
+            <p>إعداد المستشفى، الدكاترة، المواعيد، الحصص، الموارد، وسجلات المتابعة.</p>
+            <span class="portal-link">فتح البوابة <i class="bi bi-arrow-right"></i></span>
+          </a>
+        </div>
+      </div>
+    </section><!-- /Portals Section -->
+
+  </main>
+
+  <footer id="footer" class="footer-16 footer position-relative">
+
+    <div class="container">
+
+      <div class="footer-main" data-aos="fade-up" data-aos-delay="100">
+        <div class="row align-items-start">
+
+          <div class="col-lg-5">
+            <div class="brand-section">
+              <a href="index.html" class="logo d-flex align-items-center mb-4">
+                <span class="sitename">كلينك</span>
+              </a>
+              <p class="brand-description">شبكة مستشفيات متصلة للمرضى وفرق الاستقبال والتمريض وإدارات المستشفيات.</p>
+
+              <div class="contact-info mt-5">
+                <div class="contact-item">
+                  <i class="bi bi-hospital"></i>
+                  <span>منصة موحدة لعدة مستشفيات</span>
+                </div>
+                <div class="contact-item">
+                  <i class="bi bi-people"></i>
+                  <span>بوابات المريض · الاستقبال · التمريض · الإدارة</span>
+                </div>
+                <div class="contact-item">
+                  <i class="bi bi-shield-check"></i>
+                  <span>خصوصية حسب الدور وعزل بين المستشفيات</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-lg-7">
+            <div class="footer-nav-wrapper">
+              <div class="row">
+
+                <div class="col-6 col-lg-4">
+                  <div class="nav-column">
+                    <h6>المرضى</h6>
+                    <nav class="footer-nav">
+                      <a href="search.html">ابحث عن رعاية</a>
+                      <a href="index.html#hospitals">المستشفيات</a>
+                      <a href="compare.html">مقارنة المستشفيات</a>
+                      <a href="patient-dashboard.html">بوابة المريض</a>
+                    </nav>
+                  </div>
+                </div>
+
+                <div class="col-6 col-lg-4">
+                  <div class="nav-column">
+                    <h6>طاقم المستشفى</h6>
+                    <nav class="footer-nav">
+                      <a href="reception-dashboard.html">بوابة الاستقبال</a>
+                      <a href="nurse-dashboard.html">بوابة التمريض</a>
+                      <a href="admin-dashboard.html">بوابة الإدارة</a>
+                      <a href="admin-dashboard.html">دخول الطاقم</a>
+                    </nav>
+                  </div>
+                </div>
+
+                <div class="col-6 col-lg-4">
+                  <div class="nav-column">
+                    <h6>المنصة</h6>
+                    <nav class="footer-nav">
+                      <a href="404.html">صفحة 404</a>
+                    </nav>
+                  </div>
+                </div>
+
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+
+    <div class="footer-bottom">
+      <div class="container">
+        <div class="bottom-content" data-aos="fade-up" data-aos-delay="300">
+          <div class="row align-items-center">
+
+            <div class="col-lg-6">
+              <div class="copyright">
+                <p>© <span class="sitename">شبكة كلينك</span>. جميع الحقوق محفوظة.</p>
+              </div>
+            </div>
+
+            <div class="col-lg-6">
+              <div class="legal-links">
+                <span>العربية</span>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </footer>
+
+  <!-- Scroll Top -->
+  <a href="assistant.html" class="chat-launcher" aria-label="فتح المساعد الذكي">
+    <i class="bi bi-chat-dots"></i><span>المساعد الذكي</span>
+  </a>
+  <a href="#!" id="scroll-top" class="scroll-top d-flex align-items-center justify-content-center"><i class="bi bi-arrow-up-short"></i></a>
+
+  <!-- Vendor JS Files -->
+  <script src="assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+  <script src="assets/vendor/aos/aos.js"></script>
+  <script src="assets/vendor/glightbox/js/glightbox.min.js"></script>
+  <script src="assets/vendor/purecounter/purecounter_vanilla.js"></script>
+  <script src="assets/vendor/swiper/swiper-bundle.min.js"></script>
+
+  <!-- Main JS File -->
+  <script src="assets/js/main.js"></script>
+  <script src="assets/js/app.js"></script>
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/auth.js"></script>
+  <script src="assets/js/public.js"></script>
+
+  <script src="assets/js/lang-switch.js"></script>
+
+</body>
+
+</html>

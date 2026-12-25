@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+  <meta charset="utf-8">
+  <meta content="width=device-width, initial-scale=1.0" name="viewport">
+  <title>Seed &amp; Reset Prototype — Clinic Network (dev)</title>
+  <meta name="robots" content="noindex">
+
+  <link href="../assets/img/favicon.png" rel="icon">
+  <link href="https://fonts.googleapis.com" rel="preconnect">
+  <link href="https://fonts.gstatic.com" rel="preconnect" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&family=Montserrat:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Lato:ital,wght@0,100;0,300;0,400;0,700;0,900;1,100;1,300;1,400;1,700;1,900&display=swap" rel="stylesheet">
+  <link href="../assets/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+  <link href="../assets/vendor/bootstrap-icons/bootstrap-icons.css" rel="stylesheet">
+  <link href="../assets/css/app.css" rel="stylesheet">
+  <link href="../assets/css/rtl.css" rel="stylesheet">
+</head>
+
+<body class="ds-page">
+
+  <section class="ds-hero">
+    <div class="container">
+      <span class="ui-kicker">Developer tool · not for public navigation</span>
+      <h1>Seed &amp; Reset Prototype</h1>
+      <p>One command clears all <code>clinic_*</code> keys from localStorage and re-seeds the full prototype: users for every role at every hospital, board bookings, patients, resources, visit data, resource-request scenarios, notifications and audit seed events.</p>
+    </div>
+  </section>
+
+  <section class="ds-section">
+    <div class="container">
+      <div class="ds-panel">
+        <h3>Command line (browser console)</h3>
+        <p class="ui-muted" style="font-size:13.5px">Open any prototype page, then run:</p>
+        <pre style="background:#0f1b2d;color:#e6efff;border-radius:12px;padding:14px;font-size:13px;overflow:auto">ClinicSeed.run()          // clear + seed, returns counts
+ClinicSeed.run({ reload: true }) // clear + seed + reload page</pre>
+        <div class="ds-row" style="margin-top:16px">
+          <button type="button" class="ui-btn ui-btn-primary" id="seedBtn"><i class="bi bi-arrow-repeat"></i> Reset &amp; seed all data</button>
+          <button type="button" class="ui-btn ui-btn-secondary" id="seedReloadBtn"><i class="bi bi-arrow-clockwise"></i> Reset, seed &amp; reload</button>
+          <a href="../index.html" class="ui-btn ui-btn-secondary"><i class="bi bi-house"></i> Home</a>
+          <a href="bot-eval.html" class="ui-btn ui-btn-secondary"><i class="bi bi-list-check"></i> Bot &amp; AI Evaluation</a>
+        </div>
+        <div id="seedResult" style="margin-top:16px"></div>
+      </div>
+
+      <div class="ds-panel" style="margin-top:18px">
+        <h3>What the seed includes</h3>
+        <ul class="detail-list" style="grid-template-columns:1fr">
+          <li><i class="bi bi-check-circle-fill"></i> <span>3 hospitals with asymmetric data: Al Shifa has no ICU beds; different specialties, blood groups and platelet quantities.</span></li>
+          <li><i class="bi bi-check-circle-fill"></i> <span>Users for every role in every hospital: 2 patients, 3 receptionists, 3 nurses, 3 admins (password <code>Staff@123</code> / patient <code>Patient@123</code>).</span></li>
+          <li><i class="bi bi-check-circle-fill"></i> <span>Doctors, schedules and default online/offline quotas, including Ophthalmology at Al Shifa.</span></li>
+          <li><i class="bi bi-check-circle-fill"></i> <span>Today's board bookings (BOOKED / CONFIRMED / NO_SHOW / CANCELLED), patient accounts and guest patients.</span></li>
+          <li><i class="bi bi-check-circle-fill"></i> <span>11 resource requests covering: PENDING, AWAITING_CONFIRMATION (offers with hold timers), CONFIRMED, REJECTED, EXPIRED, CANCELLED, competing requests on the same resource, an availability-dropped UNAVAILABLE copy (REQ-20009 / REQ-20010), and an insufficient-at-acceptance scenario (REQ-20011 at Al Shifa: 3 units requested, 2 available — accepting turns the copy UNAVAILABLE).</span></li>
+          <li><i class="bi bi-check-circle-fill"></i> <span>Simulated report images in <code>assets/img/simulated-reports/</code> for OCR / explanation testing.</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <script src="../assets/js/app.js"></script>
+  <script src="../assets/js/data.js"></script>
+  <script src="../assets/js/auth.js"></script>
+  <script src="../assets/js/patient.js"></script>
+  <script src="../assets/js/resources.js"></script>
+  <script src="../assets/js/audit.js"></script>
+  <script src="../assets/js/reception.js"></script>
+  <script src="../assets/js/seed.js"></script>
+  <script>
+    (function () {
+      function show(summary) {
+        var el = document.getElementById("seedResult");
+        el.innerHTML = '<div class="ui-alert ui-alert-success"><i class="bi bi-check-circle"></i><div><strong>Seed complete.</strong> Removed ' + summary.removedKeys + ' old keys. ' +
+          'Users: ' + summary.seeded.users + ' · Bookings: ' + summary.seeded.bookings + ' · Visits: ' + summary.seeded.visits + ' · Requests: ' + summary.seeded.requests + ' · Notifications: ' + summary.seeded.notifications + ' · Patients: ' + summary.seeded.patients + ' · Audit: ' + summary.seeded.auditEvents + ' · Resource cells: ' + summary.seeded.resourceCells + '</div></div>';
+      }
+      var btn = document.getElementById("seedBtn");
+      if (btn) btn.addEventListener("click", function () { show(window.ClinicSeed.run()); });
+      var btn2 = document.getElementById("seedReloadBtn");
+      if (btn2) btn2.addEventListener("click", function () { window.ClinicSeed.run({ reload: true }); });
+    })();
+  </script>
+</body>
+
+</html>

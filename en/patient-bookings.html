@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+
+<head>
+  <meta charset="utf-8">
+  <meta content="width=device-width, initial-scale=1.0" name="viewport">
+  <title>My Bookings — Clinic Network</title>
+  <meta name="description" content="View and manage your online appointments.">
+
+  <link href="assets/img/favicon.png" rel="icon">
+  <link href="assets/img/apple-touch-icon.png" rel="apple-touch-icon">
+
+  <link href="https://fonts.googleapis.com" rel="preconnect">
+  <link href="https://fonts.gstatic.com" rel="preconnect" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&family=Montserrat:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Lato:ital,wght@0,100;0,300;0,400;0,700;0,900;1,100;1,300;1,400;1,700;1,900&display=swap" rel="stylesheet">
+
+  <link href="assets/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+  <link href="assets/vendor/bootstrap-icons/bootstrap-icons.css" rel="stylesheet">
+  <link href="assets/css/app.css" rel="stylesheet">
+</head>
+
+<body class="app-body" data-page="patient-bookings">
+
+  <div class="app-shell" id="appShell">
+    <aside class="app-sidebar" id="patientSidebar" aria-label="Patient portal navigation"></aside>
+    <div class="sidebar-backdrop" data-sidebar-close></div>
+
+    <div class="app-main">
+      <header class="app-topbar" id="patientTopbar"></header>
+      <main class="app-content">
+        <div class="app-page" id="bookingsRoot"></div>
+      </main>
+    </div>
+  </div>
+
+  <!-- Cancel booking confirmation -->
+  <div class="ui-modal-backdrop" id="cancelBookingModal" aria-hidden="true">
+    <div class="ui-modal" role="dialog" aria-modal="true" aria-labelledby="cancelModalTitle">
+      <div class="ui-modal-header">
+        <h3 class="ui-modal-title" id="cancelModalTitle">Cancel this booking?</h3>
+        <button class="ui-close" type="button" data-modal-close aria-label="Close dialog"><i class="bi bi-x-lg"></i></button>
+      </div>
+      <div class="ui-modal-body">
+        <p id="cancelModalSummary" style="margin-top:0"></p>
+        <div class="ui-alert ui-alert-warning" style="margin-bottom:0">
+          <i class="bi bi-info-circle"></i>
+          <div id="cancelModalNote"></div>
+        </div>
+      </div>
+      <div class="ui-modal-footer">
+        <button class="ui-btn ui-btn-secondary" type="button" data-modal-close>Keep booking</button>
+        <button class="ui-btn ui-btn-danger" type="button" id="confirmCancelBtn">Yes, cancel booking</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="assets/js/app.js"></script>
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/auth.js"></script>
+  <script src="assets/js/patient-notifications.js"></script>
+  <script src="assets/js/patient.js"></script>
+
+  <script src="assets/js/lang-switch.js"></script>
+
+</body>
+
+</html>

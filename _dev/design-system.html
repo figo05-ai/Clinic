@@ -1,0 +1,765 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+  <meta charset="utf-8">
+  <meta content="width=device-width, initial-scale=1.0" name="viewport">
+  <title>Design System — Clinic Network</title>
+  <meta name="description" content="Phase 1 design system and reusable UI components for the Clinic Network prototype.">
+
+  <link href="../assets/img/favicon.png" rel="icon">
+  <link href="../assets/img/apple-touch-icon.png" rel="apple-touch-icon">
+
+  <link href="https://fonts.googleapis.com" rel="preconnect">
+  <link href="https://fonts.gstatic.com" rel="preconnect" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&family=Montserrat:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Lato:ital,wght@0,100;0,300;0,400;0,700;0,900;1,100;1,300;1,400;1,700;1,900&display=swap" rel="stylesheet">
+
+  <link href="../assets/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+  <link href="../assets/vendor/bootstrap-icons/bootstrap-icons.css" rel="stylesheet">
+  <link href="../assets/vendor/aos/aos.css" rel="stylesheet">
+  <link href="../assets/vendor/glightbox/css/glightbox.min.css" rel="stylesheet">
+
+  <link href="../assets/css/main.css" rel="stylesheet">
+  <link href="../assets/css/app.css" rel="stylesheet">
+  <link href="../assets/css/rtl.css" rel="stylesheet">
+</head>
+
+<body class="ds-page">
+
+  <header id="header" class="header fixed-top">
+
+    <div class="topbar d-flex align-items-center dark-background">
+      <div class="container d-flex align-items-center justify-content-between">
+        <div class="contact-info d-flex align-items-center">
+          <i class="bi bi-hospital d-flex align-items-center"><span>Unified Hospital Network</span></i>
+        </div>
+        <div class="topbar-actions d-none d-md-flex align-items-center">
+          <a href="../index.html">Home</a>
+          <a href="app-shell.html">App Shell Preview</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="branding d-flex align-items-center">
+      <div class="container position-relative d-flex align-items-center justify-content-between">
+        <a href="../index.html" class="logo d-flex align-items-center">
+          <span class="sitename">Clinic</span>
+        </a>
+
+        <nav id="navmenu" class="navmenu">
+          <ul>
+            <li><a href="../index.html">Home</a></li>
+            <li><a href="../index.html#search">Find Care</a></li>
+            <li><a href="../index.html#hospitals">Hospitals</a></li>
+            <li><a href="design-system.html" class="active">Design System</a></li>
+            <li><a href="app-shell.html" class="nav-cta">Staff Sign In</a></li>
+          </ul>
+          <i class="mobile-nav-toggle d-xl-none bi bi-list"></i>
+        </nav>
+      </div>
+    </div>
+
+  </header>
+
+  <main class="main">
+
+    <section class="ds-hero">
+      <div class="container">
+        <span class="ui-kicker">Design System · Phase 1</span>
+        <h1>Clinic Network UI</h1>
+        <p>
+          The reusable components, colors, typography, statuses and patterns for every portal.
+          Built on the Clinic template identity: same accent blue, deep navy headings, soft surfaces and
+          clean motion. English (LTR).
+        </p>
+        <div class="ds-row" style="margin-top:20px">
+          <a href="app-shell.html" class="ui-btn ui-btn-primary"><i class="bi bi-layout-text-window"></i> Preview app shell</a>
+          <a href="../index.html" class="ui-btn ui-btn-secondary"><i class="bi bi-arrow-left"></i> Back to home</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Colors -->
+    <section class="ds-section">
+      <div class="container">
+        <h2>Colors</h2>
+        <p class="ds-lead">Core tokens are kept in sync with the original template palette.</p>
+        <div class="ds-swatch-grid">
+          <div class="ds-swatch"><div class="ds-swatch-color" style="background:#175cdd"></div><div class="ds-swatch-meta"><strong>Accent</strong><span>#175cdd</span></div></div>
+          <div class="ds-swatch"><div class="ds-swatch-color" style="background:#1249b5"></div><div class="ds-swatch-meta"><strong>Accent dark</strong><span>#1249b5</span></div></div>
+          <div class="ds-swatch"><div class="ds-swatch-color" style="background:#112344"></div><div class="ds-swatch-meta"><strong>Heading</strong><span>#112344</span></div></div>
+          <div class="ds-swatch"><div class="ds-swatch-color" style="background:#3c4049"></div><div class="ds-swatch-meta"><strong>Body text</strong><span>#3c4049</span></div></div>
+          <div class="ds-swatch"><div class="ds-swatch-color" style="background:#6b778c"></div><div class="ds-swatch-meta"><strong>Muted</strong><span>#6b778c</span></div></div>
+          <div class="ds-swatch"><div class="ds-swatch-color" style="background:#f4f8ff"></div><div class="ds-swatch-meta"><strong>Light background</strong><span>#f4f8ff</span></div></div>
+          <div class="ds-swatch"><div class="ds-swatch-color" style="background:#e3eaf4"></div><div class="ds-swatch-meta"><strong>Border</strong><span>#e3eaf4</span></div></div>
+          <div class="ds-swatch"><div class="ds-swatch-color" style="background:#0f9d58"></div><div class="ds-swatch-meta"><strong>Success</strong><span>#0f9d58</span></div></div>
+          <div class="ds-swatch"><div class="ds-swatch-color" style="background:#b45309"></div><div class="ds-swatch-meta"><strong>Warning</strong><span>#b45309</span></div></div>
+          <div class="ds-swatch"><div class="ds-swatch-color" style="background:#dc2626"></div><div class="ds-swatch-meta"><strong>Danger</strong><span>#dc2626</span></div></div>
+          <div class="ds-swatch"><div class="ds-swatch-color" style="background:#b91c1c"></div><div class="ds-swatch-meta"><strong>Emergency</strong><span>#b91c1c</span></div></div>
+          <div class="ds-swatch"><div class="ds-swatch-color" style="background:#475569"></div><div class="ds-swatch-meta"><strong>Neutral</strong><span>#475569</span></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Typography -->
+    <section class="ds-section">
+      <div class="container">
+        <h2>Typography</h2>
+        <p class="ds-lead">Montserrat for headings, Roboto for body text and Lato for navigation and controls.</p>
+        <div class="ds-panel">
+          <div class="ds-type-specimen">
+            <div class="meta">Montserrat · 40px · Bold 700 — Page title</div>
+            <div style="font-family:var(--ui-font-heading);font-size:40px;font-weight:700;color:var(--ui-heading);line-height:1.2">Find the right care</div>
+          </div>
+          <div class="ds-type-specimen">
+            <div class="meta">Montserrat · 28px · Bold 700 — Section heading</div>
+            <div style="font-family:var(--ui-font-heading);font-size:28px;font-weight:700;color:var(--ui-heading);line-height:1.25">Hospitals in the network</div>
+          </div>
+          <div class="ds-type-specimen">
+            <div class="meta">Montserrat · 18px · SemiBold 600 — Card title</div>
+            <div style="font-family:var(--ui-font-heading);font-size:18px;font-weight:600;color:var(--ui-heading)">Today's appointments</div>
+          </div>
+          <div class="ds-type-specimen">
+            <div class="meta">Roboto · 16px · Regular 400 — Body</div>
+            <div style="font-size:16px;line-height:1.7;color:var(--ui-text);max-width:640px">Search hospitals, clinics and doctors by specialty, name or area, then book an available online appointment.</div>
+          </div>
+          <div class="ds-type-specimen">
+            <div class="meta">Roboto · 14px · Regular 400 — Secondary body</div>
+            <div style="font-size:14px;line-height:1.65;color:var(--ui-text)">Requests are sent to the nearest eligible hospitals. Availability is not guaranteed and may change.</div>
+          </div>
+          <div class="ds-type-specimen">
+            <div class="meta">Lato · 13px · SemiBold 600 — Labels &amp; buttons</div>
+            <div style="font-family:var(--ui-font-nav);font-size:13px;font-weight:600;color:var(--ui-heading);letter-spacing:.02em">Patient · Hospital ID · Booking number</div>
+          </div>
+          <div class="ds-type-specimen">
+            <div class="meta">Roboto · 12.5px · Regular 400 — Helper / muted</div>
+            <div style="font-size:12.5px;color:var(--ui-muted)">Used for hints, timestamps and supporting metadata.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Buttons -->
+    <section class="ds-section">
+      <div class="container">
+        <h2>Buttons</h2>
+        <p class="ds-lead">Pill-shaped with clear hover, focus and disabled states. Use one primary action per view.</p>
+        <div class="ds-panel ds-stack">
+          <div class="ds-row">
+            <button class="ui-btn ui-btn-primary" type="button"><i class="bi bi-calendar-check"></i> Book appointment</button>
+            <button class="ui-btn ui-btn-secondary" type="button"><i class="bi bi-search"></i> Search</button>
+            <button class="ui-btn ui-btn-ghost" type="button"><i class="bi bi-eye"></i> View details</button>
+            <button class="ui-btn ui-btn-success" type="button"><i class="bi bi-check2-circle"></i> Confirm</button>
+            <button class="ui-btn ui-btn-danger" type="button"><i class="bi bi-x-circle"></i> Cancel request</button>
+          </div>
+          <div class="ds-row">
+            <button class="ui-btn ui-btn-primary ui-btn-sm" type="button">Small</button>
+            <button class="ui-btn ui-btn-primary" type="button">Default</button>
+            <button class="ui-btn ui-btn-primary ui-btn-lg" type="button">Large</button>
+            <button class="ui-btn ui-btn-primary ui-btn-icon" type="button" aria-label="Notifications"><i class="bi bi-bell"></i></button>
+            <button class="ui-btn ui-btn-primary" type="button" disabled>Disabled</button>
+            <button class="ui-btn ui-btn-primary is-loading" type="button">Saving</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Forms -->
+    <section class="ds-section">
+      <div class="container">
+        <h2>Form controls</h2>
+        <p class="ds-lead">Inputs use 10px radius and a soft accent focus ring. Validation is always accompanied by text, not color only.</p>
+        <div class="ds-grid-2">
+          <div class="ds-panel">
+            <h3>Standard fields</h3>
+            <div class="ui-form-grid">
+              <div class="ui-field">
+                <label class="ui-label" for="ds-name">Full name</label>
+                <input class="ui-input" id="ds-name" type="text" placeholder="e.g. Sara Ahmed">
+              </div>
+              <div class="ui-field">
+                <label class="ui-label" for="ds-mobile">Mobile number <span class="ui-optional">(or national ID)</span></label>
+                <input class="ui-input" id="ds-mobile" type="tel" placeholder="01xxxxxxxxx">
+              </div>
+              <div class="ui-field">
+                <label class="ui-label" for="ds-specialty">Specialty</label>
+                <select class="ui-select" id="ds-specialty">
+                  <option>All specialties</option>
+                  <option>Cardiology</option>
+                  <option>Neurology</option>
+                  <option>Pediatrics</option>
+                </select>
+              </div>
+              <div class="ui-field">
+                <label class="ui-label" for="ds-date">Appointment date</label>
+                <input class="ui-input" id="ds-date" type="date">
+              </div>
+              <div class="ui-field ui-col-span-2">
+                <label class="ui-label" for="ds-notes">Case description <span class="ui-optional">(optional)</span></label>
+                <textarea class="ui-textarea" id="ds-notes" placeholder="Describe the case or add any relevant notes"></textarea>
+                <span class="ui-help">Keep it short and avoid sensitive details that are not medically relevant.</span>
+              </div>
+            </div>
+          </div>
+          <div class="ds-panel">
+            <h3>Validation &amp; choices</h3>
+            <div class="ds-stack">
+              <div class="ui-alert ui-alert-warning"><i class="bi bi-shield-lock"></i><div><strong>Session expired:</strong> For your security, please sign in again.</div></div>
+              <div class="ui-field">
+                <label class="ui-label" for="ds-error">Mobile number</label>
+                <input class="ui-input is-invalid" id="ds-error" type="tel" value="0101234" aria-describedby="ds-error-text">
+                <span class="ui-error" id="ds-error-text"><i class="bi bi-exclamation-circle"></i> Enter a valid 11-digit mobile number.</span>
+              </div>
+              <div class="ui-field">
+                <label class="ui-label" for="ds-valid">National ID</label>
+                <input class="ui-input" id="ds-valid" type="text" value="29801011234567">
+                <span class="ui-success-text"><i class="bi bi-check-circle"></i> National ID is valid.</span>
+              </div>
+              <div class="ui-field">
+                <label class="ui-label" for="ds-disabled">Hospital</label>
+                <select class="ui-select" id="ds-disabled" disabled>
+                  <option>Nile Care Hospital</option>
+                </select>
+                <span class="ui-help">Locked to the staff member's hospital.</span>
+              </div>
+              <div class="ds-row">
+                <label class="ui-check"><input type="checkbox" checked> Emergency request</label>
+                <label class="ui-check"><input type="radio" name="ds-urgency" checked> Normal</label>
+                <label class="ui-check"><input type="radio" name="ds-urgency"> Emergency</label>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Badges & statuses -->
+    <section class="ds-section">
+      <div class="container">
+        <h2>Badges &amp; status chips</h2>
+        <p class="ds-lead">One shared status language across appointments, resource requests and hospital copies.</p>
+
+        <div class="ds-grid-3">
+          <div class="ds-panel">
+            <h3>Appointment statuses</h3>
+            <div class="ds-status-list">
+              <span class="ui-badge ui-badge-info"><span class="ui-dot"></span>BOOKED</span>
+              <span class="ui-badge ui-badge-success"><span class="ui-dot"></span>CONFIRMED</span>
+              <span class="ui-badge ui-badge-warning"><span class="ui-dot"></span>NO_SHOW</span>
+              <span class="ui-badge ui-badge-neutral"><span class="ui-dot"></span>CANCELLED</span>
+            </div>
+          </div>
+          <div class="ds-panel">
+            <h3>Request overall status</h3>
+            <div class="ds-status-list">
+              <span class="ui-badge ui-badge-neutral"><span class="ui-dot"></span>PENDING</span>
+              <span class="ui-badge ui-badge-info"><span class="ui-dot"></span>AWAITING_CONFIRMATION</span>
+              <span class="ui-badge ui-badge-success"><span class="ui-dot"></span>CONFIRMED</span>
+              <span class="ui-badge ui-badge-danger"><span class="ui-dot"></span>REJECTED</span>
+              <span class="ui-badge ui-badge-neutral"><span class="ui-dot"></span>EXPIRED</span>
+              <span class="ui-badge ui-badge-neutral"><span class="ui-dot"></span>CANCELLED</span>
+            </div>
+          </div>
+          <div class="ds-panel">
+            <h3>Hospital copy status</h3>
+            <div class="ds-status-list">
+              <span class="ui-badge ui-badge-neutral"><span class="ui-dot"></span>PENDING</span>
+              <span class="ui-badge ui-badge-info"><span class="ui-dot"></span>OFFERED</span>
+              <span class="ui-badge ui-badge-warning"><span class="ui-dot"></span>ON_HOLD</span>
+              <span class="ui-badge ui-badge-danger"><span class="ui-dot"></span>REJECTED</span>
+              <span class="ui-badge ui-badge-emergency"><span class="ui-dot"></span>UNAVAILABLE</span>
+              <span class="ui-badge ui-badge-neutral"><span class="ui-dot"></span>RELEASED</span>
+              <span class="ui-badge ui-badge-neutral"><span class="ui-dot"></span>CLOSED</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="ds-row" style="margin-top:18px">
+          <span class="ui-badge ui-badge-emergency"><i class="bi bi-exclamation-octagon"></i> EMERGENCY</span>
+          <span class="ui-badge ui-badge-warning"><i class="bi bi-clock-history"></i> Hold expires soon</span>
+          <span class="ui-badge ui-badge-success"><i class="bi bi-check-circle"></i> Verified</span>
+          <span class="ui-badge ui-badge-outline"><i class="bi bi-hospital"></i> Network hospital</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Cards & stats -->
+    <section class="ds-section">
+      <div class="container">
+        <h2>Cards &amp; stats</h2>
+        <p class="ds-lead">Stat cards, content cards and headers used across dashboards.</p>
+
+        <div class="ds-grid-2" style="margin-bottom:22px">
+          <div class="ui-card">
+            <div class="ui-stat">
+              <div class="ui-stat-icon"><i class="bi bi-calendar2-check"></i></div>
+              <div>
+                <p class="ui-stat-label">Today's bookings</p>
+                <p class="ui-stat-value">24</p>
+                <div class="ui-stat-note">8 online · 16 offline</div>
+              </div>
+            </div>
+          </div>
+          <div class="ui-card">
+            <div class="ui-stat">
+              <div class="ui-stat-icon is-success"><i class="bi bi-person-check"></i></div>
+              <div>
+                <p class="ui-stat-label">Confirmed arrivals</p>
+                <p class="ui-stat-value">17</p>
+                <div class="ui-stat-note">70% of today's bookings</div>
+              </div>
+            </div>
+          </div>
+          <div class="ui-card">
+            <div class="ui-stat">
+              <div class="ui-stat-icon is-danger"><i class="bi bi-exclamation-triangle"></i></div>
+              <div>
+                <p class="ui-stat-label">Emergency requests</p>
+                <p class="ui-stat-value">2</p>
+                <div class="ui-stat-note">Awaiting confirmation</div>
+              </div>
+            </div>
+          </div>
+          <div class="ui-card">
+            <div class="ui-stat">
+              <div class="ui-stat-icon is-warning"><i class="bi bi-hourglass-split"></i></div>
+              <div>
+                <p class="ui-stat-label">Stale resource updates</p>
+                <p class="ui-stat-value">3</p>
+                <div class="ui-stat-note">Marked as unconfirmed</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="ds-grid-2">
+          <div class="ui-card">
+            <div class="ui-card-header">
+              <div>
+                <h3 class="ui-card-title">Request summary</h3>
+                <p class="ui-card-subtitle">Resource request · Nile Care Hospital</p>
+              </div>
+              <span class="ui-badge ui-badge-emergency"><i class="bi bi-exclamation-octagon"></i> EMERGENCY</span>
+            </div>
+            <div class="ui-card-body">
+              <div class="ds-row" style="margin-bottom:12px">
+                <span class="ui-badge ui-badge-danger"><span class="ui-dot"></span>OFFERED</span>
+                <span class="ui-countdown" data-countdown data-seconds="603"><i class="bi bi-clock"></i><span data-countdown-text>10:00</span></span>
+              </div>
+              <p class="ui-muted" style="font-size:14px;line-height:1.7;margin:0">The hospital accepted the request and the resource is temporarily reserved. Confirm before the hold window ends.</p>
+            </div>
+            <div class="ui-card-footer">
+              <button class="ui-btn ui-btn-secondary ui-btn-sm" type="button">Reject offer</button>
+              <button class="ui-btn ui-btn-primary ui-btn-sm" type="button">Confirm request</button>
+            </div>
+          </div>
+
+          <div class="ui-card">
+            <div class="ui-card-header">
+              <div>
+                <h3 class="ui-card-title">Upload medical report</h3>
+                <p class="ui-card-subtitle">JPG, PNG, WEBP or PDF · up to 10 MB per file</p>
+              </div>
+            </div>
+            <div class="ui-card-body">
+              <label class="ui-upload" data-upload>
+                <input type="file" multiple accept="image/*,.pdf">
+                <span class="ui-upload-icon"><i class="bi bi-cloud-arrow-up"></i></span>
+                <span class="ui-upload-title">Click to upload or drag files here</span>
+                <span class="ui-upload-hint">Upload lab results, radiology reports or prescriptions</span>
+              </label>
+              <div class="ui-file-list" data-upload-list></div>
+              <div class="ds-row" style="margin-top:14px;justify-content:space-between">
+                <span class="ui-help">Documents open in a permission-aware viewer.</span>
+                <a class="ui-btn ui-btn-secondary ui-btn-sm glightbox" href="../assets/img/health/laboratory-3.webp" data-gallery="ds-viewer"><i class="bi bi-eye"></i> Preview report viewer</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tabs & accordion -->
+    <section class="ds-section">
+      <div class="container">
+        <h2>Tabs &amp; accordion</h2>
+        <p class="ds-lead">Keyboard-friendly tabs and collapsible sections.</p>
+        <div class="ds-grid-2">
+          <div class="ds-panel">
+            <h3>Tabs</h3>
+            <div data-tabs>
+              <div class="ui-tabs" role="tablist" aria-label="Sample sections">
+                <button class="ui-tab active" type="button" role="tab" aria-selected="true" data-tab-target="ds-tab-1">Overview</button>
+                <button class="ui-tab" type="button" role="tab" aria-selected="false" data-tab-target="ds-tab-2">Timeline</button>
+                <button class="ui-tab" type="button" role="tab" aria-selected="false" data-tab-target="ds-tab-3">Empty</button>
+              </div>
+              <div class="ui-tab-panels">
+                <div class="ui-tab-panel active" id="ds-tab-1" role="tabpanel">
+                  <p class="ui-muted" style="font-size:14px;line-height:1.7;margin:0">Tabs keep dense screens organised: patient record sections, request waves, resource categories and settings groups.</p>
+                </div>
+                <div class="ui-tab-panel" id="ds-tab-2" role="tabpanel">
+                  <div class="ui-timeline">
+                    <div class="ui-timeline-item">
+                      <span class="ui-timeline-dot"></span>
+                      <p class="ui-timeline-title">Request created</p>
+                      <span class="ui-timeline-time">10:02 AM</span>
+                    </div>
+                    <div class="ui-timeline-item">
+                      <span class="ui-timeline-dot is-success"></span>
+                      <p class="ui-timeline-title">Preliminary acceptance</p>
+                      <span class="ui-timeline-time">10:04 AM</span>
+                    </div>
+                  </div>
+                </div>
+                <div class="ui-tab-panel" id="ds-tab-3" role="tabpanel">
+                  <div class="ui-empty" style="padding:18px 0">
+                    <div class="ui-empty-icon"><i class="bi bi-inbox"></i></div>
+                    <h4>No items yet</h4>
+                    <p>Use empty states to explain what will appear here and the next useful action.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="ds-block" style="margin-top:24px">
+              <div class="ds-block-title">Pill tabs</div>
+              <div class="ds-row">
+                <span class="ui-badge ui-badge-outline">All</span>
+                <span class="ui-badge ui-badge-info">Pending</span>
+                <span class="ui-badge ui-badge-warning">On hold</span>
+                <span class="ui-badge ui-badge-neutral">Closed</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="ds-panel">
+            <h3>Accordion</h3>
+            <div class="ui-accordion">
+              <div class="ui-accordion-item open">
+                <button class="ui-accordion-trigger" type="button" aria-expanded="true">
+                  <span>When does the hold window start?</span>
+                  <i class="bi bi-chevron-down"></i>
+                </button>
+                <div class="ui-accordion-panel">
+                  It starts after the first successful preliminary acceptance and lasts for the configured hold window (10 minutes by default).
+                </div>
+              </div>
+              <div class="ui-accordion-item">
+                <button class="ui-accordion-trigger" type="button" aria-expanded="false">
+                  <span>Can a hospital see my resource stock?</span>
+                  <i class="bi bi-chevron-down"></i>
+                </button>
+                <div class="ui-accordion-panel">
+                  No. Resource quantities are visible only to the hospital's own admin; the matching engine is the only service that reads them across hospitals.
+                </div>
+              </div>
+              <div class="ui-accordion-item">
+                <button class="ui-accordion-trigger" type="button" aria-expanded="false">
+                  <span>Who can open a medical request attachment?</span>
+                  <i class="bi bi-chevron-down"></i>
+                </button>
+                <div class="ui-accordion-panel">
+                  Only reception staff of the requesting hospital and receiving hospitals whose copy is still pending, on hold or offered. Admins never see request attachments.
+                </div>
+              </div>
+            </div>
+
+            <div class="ds-block" style="margin-top:24px">
+              <div class="ds-block-title">Alerts &amp; banners</div>
+              <div class="ds-stack">
+                <div class="ui-alert ui-alert-info"><i class="bi bi-info-circle"></i><div><strong>Heads up:</strong> availability is not guaranteed and may change.</div></div>
+                <div class="ui-alert ui-alert-warning"><i class="bi bi-exclamation-triangle"></i><div><strong>Hold expires soon:</strong> confirm the offer before the timer ends.</div></div>
+                <div class="ui-alert ui-alert-emergency"><i class="bi bi-exclamation-octagon"></i><div><strong>Emergency request:</strong> highlighted for faster review.</div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Feedback & overlays -->
+    <section class="ds-section">
+      <div class="container">
+        <h2>Feedback &amp; overlays</h2>
+        <p class="ds-lead">Toasts, confirmation dialogs, countdowns and progress indicators.</p>
+        <div class="ds-grid-2">
+          <div class="ds-panel">
+            <h3>Toasts</h3>
+            <div class="ds-row">
+              <button class="ui-btn ui-btn-secondary ui-btn-sm" type="button" data-ds-toast="success">Success toast</button>
+              <button class="ui-btn ui-btn-secondary ui-btn-sm" type="button" data-ds-toast="warning">Warning toast</button>
+              <button class="ui-btn ui-btn-secondary ui-btn-sm" type="button" data-ds-toast="emergency">Emergency toast</button>
+            </div>
+            <p class="ds-note">Toasts appear bottom-right, dismiss automatically and are announced to screen readers.</p>
+
+            <div style="margin-top:22px">
+              <div class="ds-block-title">Countdown states</div>
+              <div class="ds-row">
+                <span class="ui-countdown"><i class="bi bi-clock"></i><span data-countdown data-seconds="600" data-countdown-text>10:00</span></span>
+                <span class="ui-countdown is-warning"><i class="bi bi-clock-history"></i>02:45</span>
+                <span class="ui-countdown is-danger"><i class="bi bi-alarm"></i>00:24</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="ds-panel">
+            <h3>Modal dialog</h3>
+            <p class="ui-muted" style="font-size:14px;line-height:1.7">Use confirmation dialogs for cancel booking, cancel request and no-show reactivation.</p>
+            <button class="ui-btn ui-btn-danger" type="button" data-modal-open="ds-demo-modal"><i class="bi bi-x-circle"></i> Cancel booking</button>
+
+            <div style="margin-top:22px">
+              <div class="ds-block-title">Progress / occupancy</div>
+              <div class="ds-stack">
+                <div>
+                  <div class="ds-row" style="justify-content:space-between;font-size:13px;margin-bottom:6px"><span class="ui-strong">ICU beds</span><span class="ui-muted">7 / 10 occupied</span></div>
+                  <div class="ui-progress"><div class="ui-progress-bar" style="--value:70%"></div></div>
+                </div>
+                <div>
+                  <div class="ds-row" style="justify-content:space-between;font-size:13px;margin-bottom:6px"><span class="ui-strong">Blood stock · O+</span><span class="ui-muted">12 units available</span></div>
+                  <div class="ui-progress"><div class="ui-progress-bar is-success" style="--value:52%"></div></div>
+                </div>
+                <div>
+                  <div class="ds-row" style="justify-content:space-between;font-size:13px;margin-bottom:6px"><span class="ui-strong">Platelets</span><span class="ui-muted">3 units left</span></div>
+                  <div class="ui-progress"><div class="ui-progress-bar is-warning" style="--value:22%"></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Table -->
+    <section class="ds-section">
+      <div class="container">
+        <h2>Data table</h2>
+        <p class="ds-lead">Used for appointments, requests, resources, staff and logs. Includes toolbar, selection, status chips and pagination.</p>
+
+        <div class="ui-table-wrap">
+          <div class="ui-table-toolbar">
+            <h3 class="ui-table-toolbar-title">Today's appointments</h3>
+            <div class="ui-table-toolbar-actions">
+              <select class="ui-select" style="width:auto;padding:8px 32px 8px 11px;font-size:13px" aria-label="Filter appointments">
+                <option>All statuses</option>
+                <option>BOOKED</option>
+                <option>CONFIRMED</option>
+                <option>NO_SHOW</option>
+                <option>CANCELLED</option>
+              </select>
+              <button class="ui-btn ui-btn-secondary ui-btn-sm" type="button"><i class="bi bi-download"></i> Export</button>
+            </div>
+          </div>
+          <div class="ui-table-scroll">
+            <table class="ui-table">
+              <thead>
+                <tr>
+                  <th style="width:40px"><input type="checkbox" data-check-all aria-label="Select all appointments"></th>
+                  <th>Patient</th>
+                  <th>Doctor</th>
+                  <th>Time</th>
+                  <th>Channel</th>
+                  <th>Status</th>
+                  <th style="text-align:right">Action</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><input type="checkbox" aria-label="Select Sara Ahmed"></td>
+                  <td><span class="ui-cell-strong">Sara Ahmed</span><span class="ui-cell-sub">BK-20481 · 01012345678</span></td>
+                  <td>Dr. Karim Adel<span class="ui-cell-sub">Cardiology</span></td>
+                  <td>10:30 AM</td>
+                  <td><span class="ui-badge ui-badge-info ui-badge-sm">Online</span></td>
+                  <td><span class="ui-badge ui-badge-success"><span class="ui-dot"></span>CONFIRMED</span></td>
+                  <td style="text-align:right"><button class="ui-btn ui-btn-ghost ui-btn-sm" type="button">View</button></td>
+                </tr>
+                <tr>
+                  <td><input type="checkbox" aria-label="Select Omar Hassan"></td>
+                  <td><span class="ui-cell-strong">Omar Hassan</span><span class="ui-cell-sub">BK-20482 · 01123456789</span></td>
+                  <td>Dr. Nadia Sami<span class="ui-cell-sub">Neurology</span></td>
+                  <td>11:00 AM</td>
+                  <td><span class="ui-badge ui-badge-neutral ui-badge-sm">Offline</span></td>
+                  <td><span class="ui-badge ui-badge-info"><span class="ui-dot"></span>BOOKED</span></td>
+                  <td style="text-align:right"><button class="ui-btn ui-btn-ghost ui-btn-sm" type="button">Check in</button></td>
+                </tr>
+                <tr>
+                  <td><input type="checkbox" aria-label="Select Mona Ali"></td>
+                  <td><span class="ui-cell-strong">Mona Ali</span><span class="ui-cell-sub">Guest · 01234567890</span></td>
+                  <td>Dr. Tarek Fouad<span class="ui-cell-sub">Orthopedics</span></td>
+                  <td>11:30 AM</td>
+                  <td><span class="ui-badge ui-badge-neutral ui-badge-sm">Offline</span></td>
+                  <td><span class="ui-badge ui-badge-warning"><span class="ui-dot"></span>NO_SHOW</span></td>
+                  <td style="text-align:right"><button class="ui-btn ui-btn-ghost ui-btn-sm" type="button">View</button></td>
+                </tr>
+                <tr>
+                  <td><input type="checkbox" aria-label="Select Youssef Tamer"></td>
+                  <td><span class="ui-cell-strong">Youssef Tamer</span><span class="ui-cell-sub">Guest · 01555555555</span></td>
+                  <td>Dr. Karim Adel<span class="ui-cell-sub">Cardiology</span></td>
+                  <td>12:00 PM</td>
+                  <td><span class="ui-badge ui-badge-neutral ui-badge-sm">Offline</span></td>
+                  <td><span class="ui-badge ui-badge-neutral"><span class="ui-dot"></span>CANCELLED</span></td>
+                  <td style="text-align:right"><button class="ui-btn ui-btn-ghost ui-btn-sm" type="button">View</button></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="ui-table-footer">
+            <span>Showing 4 of 24 appointments</span>
+            <div class="ui-pagination">
+              <button class="ui-page-btn" type="button" disabled aria-label="Previous page"><i class="bi bi-chevron-left"></i></button>
+              <button class="ui-page-btn active" type="button">1</button>
+              <button class="ui-page-btn" type="button">2</button>
+              <button class="ui-page-btn" type="button">3</button>
+              <button class="ui-page-btn" type="button" aria-label="Next page"><i class="bi bi-chevron-right"></i></button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Timeline & states -->
+    <section class="ds-section">
+      <div class="container">
+        <h2>Timeline, loading &amp; empty states</h2>
+        <p class="ds-lead">Patterns for request history, visit history and every async surface.</p>
+        <div class="ds-grid-2">
+          <div class="ds-panel">
+            <h3>Request timeline</h3>
+            <div class="ui-timeline">
+              <div class="ui-timeline-item">
+                <span class="ui-timeline-dot"></span>
+                <p class="ui-timeline-title">Request created</p>
+                <span class="ui-timeline-time">10:02 AM</span>
+                <p class="ui-timeline-text">Emergency · 2 units · Nile Care Hospital</p>
+              </div>
+              <div class="ui-timeline-item">
+                <span class="ui-timeline-dot"></span>
+                <p class="ui-timeline-title">Wave 1 sent</p>
+                <span class="ui-timeline-time">10:02 AM</span>
+                <p class="ui-timeline-text">Sent to 3 eligible hospitals in a 10 km radius.</p>
+              </div>
+              <div class="ui-timeline-item">
+                <span class="ui-timeline-dot is-success"></span>
+                <p class="ui-timeline-title">Preliminary acceptance</p>
+                <span class="ui-timeline-time">10:04 AM</span>
+                <p class="ui-timeline-text">Al Shifa Medical Center accepted · hold window started (10:00).</p>
+              </div>
+              <div class="ui-timeline-item">
+                <span class="ui-timeline-dot is-muted"></span>
+                <p class="ui-timeline-title">Waiting for confirmation</p>
+                <span class="ui-timeline-time">Pending</span>
+                <p class="ui-timeline-text">Other hospital copies are on hold until the requester confirms or rejects.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="ds-panel">
+            <h3>Loading skeleton</h3>
+            <div class="ui-card" style="box-shadow:none;margin-bottom:20px">
+              <div class="ui-card-body">
+                <div class="ui-skeleton ui-skeleton-title"></div>
+                <div class="ui-skeleton ui-skeleton-text" style="width:100%"></div>
+                <div class="ui-skeleton ui-skeleton-text" style="width:86%"></div>
+                <div class="ui-skeleton ui-skeleton-text" style="width:62%"></div>
+              </div>
+            </div>
+            <h3>Empty state</h3>
+            <div class="ui-card" style="box-shadow:none">
+              <div class="ui-empty">
+                <div class="ui-empty-icon"><i class="bi bi-inbox"></i></div>
+                <h4>No requests yet</h4>
+                <p>When a hospital sends a resource request, it will appear here with its urgency and remaining time.</p>
+                <button class="ui-btn ui-btn-primary ui-btn-sm" type="button"><i class="bi bi-plus-lg"></i> New request</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="ds-panel" style="margin-top:22px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap">
+          <div>
+            <h3 style="margin-bottom:4px">App shell preview</h3>
+            <p class="ui-muted" style="margin:0;font-size:13.5px">See the sidebar, topbar, role switcher and navigation for Patient, Reception, Nurse and Admin.</p>
+          </div>
+          <a href="app-shell.html" class="ui-btn ui-btn-primary"><i class="bi bi-layout-text-window"></i> Open app shell</a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Demo modal -->
+  <div class="ui-modal-backdrop" id="ds-demo-modal" aria-hidden="true">
+    <div class="ui-modal" role="dialog" aria-modal="true" aria-labelledby="ds-modal-title">
+      <div class="ui-modal-header">
+        <h3 class="ui-modal-title" id="ds-modal-title">Cancel this booking?</h3>
+        <button class="ui-close" type="button" data-modal-close aria-label="Close dialog"><i class="bi bi-x-lg"></i></button>
+      </div>
+      <div class="ui-modal-body">
+        This will cancel booking <strong>BK-20481</strong> for Sara Ahmed at 10:30 AM. The slot may become available to other patients.
+      </div>
+      <div class="ui-modal-footer">
+        <button class="ui-btn ui-btn-secondary" type="button" data-modal-close>Keep booking</button>
+        <button class="ui-btn ui-btn-danger" type="button" data-modal-close id="ds-cancel-confirm">Yes, cancel booking</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Compact footer -->
+  <footer class="footer-16 footer position-relative">
+    <div class="footer-bottom" style="border-top:0">
+      <div class="container">
+        <div class="bottom-content">
+          <div class="row align-items-center">
+            <div class="col-lg-6">
+              <div class="copyright">
+                <p>© <span class="sitename">Clinic Network</span>. Design System · Phase 1.</p>
+              </div>
+            </div>
+            <div class="col-lg-6">
+              <div class="legal-links">
+                <a href="../index.html">Home</a>
+                <a href="app-shell.html">App Shell Preview</a>
+                <a href="../404.html">404</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <a href="#!" id="scroll-top" class="scroll-top d-flex align-items-center justify-content-center"><i class="bi bi-arrow-up-short"></i></a>
+
+  <script src="../assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+  <script src="../assets/vendor/aos/aos.js"></script>
+  <script src="../assets/vendor/glightbox/js/glightbox.min.js"></script>
+  <script src="../assets/vendor/purecounter/purecounter_vanilla.js"></script>
+  <script src="../assets/vendor/swiper/swiper-bundle.min.js"></script>
+  <script src="../assets/js/main.js"></script>
+  <script src="../assets/js/app.js"></script>
+  <script>
+    // Demo-only triggers for the design system page
+    document.addEventListener("DOMContentLoaded", function () {
+      var toasts = {
+        success: ["Booking confirmed", "Your appointment has been confirmed."],
+        warning: ["Hold expires soon", "Confirm the offer within the hold window."],
+        emergency: ["Emergency request", "A new emergency resource request needs review."]
+      };
+      document.querySelectorAll("[data-ds-toast]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var type = btn.getAttribute("data-ds-toast");
+          var item = toasts[type] || toasts.success;
+          window.UI.toast(item[1], type, item[0]);
+        });
+      });
+      var confirmCancel = document.getElementById("ds-cancel-confirm");
+      if (confirmCancel) {
+        confirmCancel.addEventListener("click", function () {
+          window.UI.toast("Booking BK-20481 was cancelled.", "success", "Booking cancelled");
+        });
+      }
+    });
+  </script>
+
+</body>
+
+</html>

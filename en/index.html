@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+
+<head>
+  <meta charset="utf-8">
+  <meta content="width=device-width, initial-scale=1.0" name="viewport">
+  <title>Clinic Network — One network for your hospital care</title>
+  <meta name="description" content="Search hospitals and doctors across the network, book online appointments, and keep your medical record in one place.">
+
+  <!-- Favicons -->
+  <link href="assets/img/favicon.png" rel="icon">
+  <link href="assets/img/apple-touch-icon.png" rel="apple-touch-icon">
+
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com" rel="preconnect">
+  <link href="https://fonts.gstatic.com" rel="preconnect" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&family=Montserrat:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Lato:ital,wght@0,100;0,300;0,400;0,700;0,900;1,100;1,300;1,400;1,700;1,900&display=swap" rel="stylesheet">
+
+  <!-- Vendor CSS Files -->
+  <link href="assets/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+  <link href="assets/vendor/bootstrap-icons/bootstrap-icons.css" rel="stylesheet">
+  <link href="assets/vendor/aos/aos.css" rel="stylesheet">
+
+  <!-- Main CSS File -->
+  <link href="assets/css/main.css" rel="stylesheet">
+  <link href="assets/css/app.css" rel="stylesheet">
+</head>
+
+<body class="index-page" data-page="home">
+
+  <header id="header" class="header fixed-top">
+
+    <div class="topbar d-flex align-items-center dark-background">
+      <div class="container d-flex align-items-center justify-content-between">
+        <div class="contact-info d-flex align-items-center">
+          <i class="bi bi-hospital d-flex align-items-center"><span>Unified Hospital Network</span></i>
+        </div>
+        <div class="topbar-actions d-none d-md-flex align-items-center">
+        </div>
+      </div>
+    </div><!-- End Top Bar -->
+
+    <div class="branding d-flex align-items-center">
+
+      <div class="container position-relative d-flex align-items-center justify-content-between">
+        <a href="index.html" class="logo d-flex align-items-center">
+          <span class="sitename">Clinic</span>
+        </a>
+
+        <nav id="navmenu" class="navmenu">
+          <ul>
+            <li><a href="index.html" class="active">Home</a></li>
+            <li><a href="search.html">Find Care</a></li>
+            <li><a href="index.html#hospitals">Hospitals</a></li>
+            <li><a href="compare.html">Compare</a></li>
+            <li class="dropdown"><a href="#!"><span>Portals</span> <i class="bi bi-chevron-down toggle-dropdown"></i></a>
+              <ul>
+                <li><a href="patient-dashboard.html">Patient Portal</a></li>
+                <li><a href="reception-dashboard.html">Reception Portal</a></li>
+                <li><a href="nurse-dashboard.html">Nurse Portal</a></li>
+                <li><a href="admin-dashboard.html">Admin Portal</a></li>
+              </ul>
+            </li>
+            <li><a href="register.html" data-auth-register>Create Account</a></li>
+            <li><a href="login.html" class="nav-cta" data-auth-cta>Login</a></li>
+          </ul>
+          <i class="mobile-nav-toggle d-xl-none bi bi-list"></i>
+        </nav>
+
+      </div>
+
+    </div>
+
+  </header>
+
+  <main class="main">
+
+    <!-- Hero Section -->
+    <section id="hero" class="hero home-hero section">
+
+      <div class="container" data-aos="fade-up" data-aos-delay="100">
+
+        <div class="row align-items-center">
+          <div class="col-lg-6">
+            <div class="hero-content">
+              <div class="trust-badges mb-4" data-aos="fade-right" data-aos-delay="200">
+                <div class="badge-item">
+                  <i class="bi bi-search"></i>
+                  <span>Multi-hospital search</span>
+                </div>
+                <div class="badge-item">
+                  <i class="bi bi-calendar-check"></i>
+                  <span>Online Booking</span>
+                </div>
+                <div class="badge-item">
+                  <i class="bi bi-file-medical"></i>
+                  <span>Unified Health Record</span>
+                </div>
+              </div>
+
+              <h1 data-aos="fade-right" data-aos-delay="300">
+                Find the right care across our <span class="highlight">hospital network</span>
+              </h1>
+
+              <p class="hero-description" data-aos="fade-right" data-aos-delay="400">
+                Search hospitals, clinics and doctors by specialty, name or area. Book an online
+                appointment, keep all your visits in one medical record, and let the network coordinate
+                beds, blood and platelets when every minute matters.
+              </p>
+
+              <div id="search" class="home-search" data-aos="fade-right" data-aos-delay="500">
+                <form action="search.html" method="get" class="home-search-grid" role="search" aria-label="Find Care">
+                  <div class="ui-field">
+                    <label class="ui-label" for="home-q">Search</label>
+                    <input type="text" class="ui-input" id="home-q" name="q" placeholder="Doctor, specialty or hospital">
+                  </div>
+                  <div class="ui-field">
+                    <label class="ui-label" for="home-specialty">Specialty</label>
+                    <select class="ui-select" id="home-specialty" name="specialty">
+                      <option value="">All specialties</option>
+                      <option value="cardiology">Cardiology</option>
+                      <option value="neurology">Neurology</option>
+                      <option value="orthopedics">Orthopedics</option>
+                      <option value="pediatrics">Pediatrics</option>
+                      <option value="dermatology">Dermatology</option>
+                      <option value="oncology">Oncology</option>
+                      <option value="internal">Internal Medicine</option>
+                    </select>
+                  </div>
+                  <div class="ui-field">
+                    <label class="ui-label" for="home-area">Area</label>
+                    <select class="ui-select" id="home-area" name="area">
+                      <option value="">All areas</option>
+                      <option value="zamalek">Zamalek</option>
+                      <option value="nasr-city">Nasr City</option>
+                      <option value="maadi">Maadi</option>
+                      <option value="downtown">Downtown</option>
+                      <option value="heliopolis">Heliopolis</option>
+                    </select>
+                  </div>
+                  <button type="button" class="ui-btn ui-btn-primary home-search-submit">
+                    <i class="bi bi-search" aria-hidden="true"></i>
+                    Search
+                  </button>
+                </form>
+              </div>
+
+              <div class="hero-actions" data-aos="fade-right" data-aos-delay="600">
+                <a href="#hospitals" class="btn btn-primary">Explore hospitals</a>
+                <a href="#capabilities" class="btn btn-outline">How the network works</a>
+              </div>
+
+              <div class="emergency-contact" data-aos="fade-right" data-aos-delay="700">
+                <div class="emergency-icon">
+                  <i class="bi bi-shield-check"></i>
+                </div>
+                <div class="emergency-info">
+                  <small>One patient account</small>
+                  <strong>Works across every hospital in the network</strong>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-lg-6">
+            <div class="hero-visual" data-aos="fade-left" data-aos-delay="400">
+              <div class="main-image">
+                <img src="assets/img/health/staff-10.webp" alt="Medical team at a network hospital" class="img-fluid">
+                <div class="floating-card appointment-card">
+                  <div class="card-icon">
+                    <i class="bi bi-calendar-check"></i>
+                  </div>
+                  <div class="card-content">
+                    <h6>Online Booking</h6>
+                    <p>Reserve an available slot</p>
+                    <small>Online slots only</small>
+                  </div>
+                </div>
+                <div class="floating-card feature-card">
+                  <div class="card-icon">
+                    <i class="bi bi-file-medical"></i>
+                  </div>
+                  <div class="card-content">
+                    <h6>Unified Health Record</h6>
+                    <small>Visits, labs & prescriptions in one place</small>
+                  </div>
+                </div>
+              </div>
+              <div class="background-elements">
+                <div class="element element-1"></div>
+                <div class="element element-2"></div>
+                <div class="element element-3"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+    </section><!-- /Hero Section -->
+
+    <!-- Capabilities Section -->
+    <section id="capabilities" class="home-section section">
+      <div class="container" data-aos="fade-up">
+        <div class="section-head">
+          <span class="ui-kicker">Platform</span>
+          <h2>One connected journey, from search to follow-up</h2>
+          <p>Everything a patient, hospital team and administrator needs — built around one shared network.</p>
+        </div>
+
+        <div class="capability-grid">
+          <div class="capability-card" data-aos="fade-up" data-aos-delay="100">
+            <div class="cap-icon"><i class="bi bi-search"></i></div>
+            <h3>Smart hospital search</h3>
+            <p>Search by specialty, doctor name or area, allow your location or pick an area manually, and compare nearby options.</p>
+          </div>
+          <div class="capability-card" data-aos="fade-up" data-aos-delay="150">
+            <div class="cap-icon"><i class="bi bi-calendar2-check"></i></div>
+            <h3>Online appointments</h3>
+            <p>See real available online slots, book in a few steps and get a booking number. Cancel anytime before the hospital's cancellation deadline.</p>
+          </div>
+          <div class="capability-card" data-aos="fade-up" data-aos-delay="200">
+            <div class="cap-icon"><i class="bi bi-folder2-open"></i></div>
+            <h3>Unified medical record</h3>
+            <p>Every visit, prescription, lab result and radiology report across all hospitals — organised in one timeline for the patient.</p>
+          </div>
+          <div class="capability-card" data-aos="fade-up" data-aos-delay="250">
+            <div class="cap-icon"><i class="bi bi-box-seam"></i></div>
+            <h3>Inter-hospital resource matching</h3>
+            <p>Request beds, blood or platelets and let the network match eligible hospitals privately, with a clear hold window to confirm.</p>
+          </div>
+          <div class="capability-card" data-aos="fade-up" data-aos-delay="300">
+            <div class="cap-icon"><i class="bi bi-stars"></i></div>
+            <h3>AI assistant & report explainer</h3>
+            <p>Ask in everyday language to find a doctor, or upload a written lab or radiology report for a simplified explanation.</p>
+          </div>
+          <div class="capability-card" data-aos="fade-up" data-aos-delay="350">
+            <div class="cap-icon"><i class="bi bi-shield-lock"></i></div>
+            <h3>Privacy by role</h3>
+            <p>Each hospital sees only its own data. Patients own their record, and sensitive medical content stays with the right role.</p>
+          </div>
+        </div>
+      </div>
+    </section><!-- /Capabilities Section -->
+
+    <!-- Hospitals Section -->
+    <section id="hospitals" class="home-section is-light section">
+      <div class="container" data-aos="fade-up">
+        <div class="section-head">
+          <span class="ui-kicker">Network</span>
+          <h2>Hospitals in the network</h2>
+          <p>One platform, multiple hospitals. Every hospital keeps its own departments, doctors, schedules and resources.</p>
+        </div>
+
+        <div class="hospital-grid">
+          <article class="hospital-card" data-aos="fade-up" data-aos-delay="100">
+            <div class="hospital-cover">
+              <img src="assets/img/health/facilities-9.webp" alt="Nile Care Hospital" loading="lazy">
+              <span class="ui-badge ui-badge-info">Network hospital</span>
+            </div>
+            <div class="hospital-body">
+              <h3>Nile Care Hospital</h3>
+              <div class="hospital-location"><i class="bi bi-geo-alt"></i> Zamalek, Cairo</div>
+              <div class="hospital-tags">
+                <span class="ui-badge ui-badge-neutral">Cardiology</span>
+                <span class="ui-badge ui-badge-neutral">Neurology</span>
+                <span class="ui-badge ui-badge-neutral">ICU beds</span>
+              </div>
+              <div class="hospital-meta">
+                <span><i class="bi bi-building me-1"></i>Departments & clinics</span>
+                <a href="hospital.html?id=nile-care" class="ui-btn ui-btn-ghost ui-btn-sm">View <i class="bi bi-arrow-right"></i></a>
+              </div>
+            </div>
+          </article>
+
+          <article class="hospital-card" data-aos="fade-up" data-aos-delay="180">
+            <div class="hospital-cover">
+              <img src="assets/img/health/facilities-6.webp" alt="Al Shifa Medical Center" loading="lazy">
+              <span class="ui-badge ui-badge-info">Network hospital</span>
+            </div>
+            <div class="hospital-body">
+              <h3>Al Shifa Medical Center</h3>
+              <div class="hospital-location"><i class="bi bi-geo-alt"></i> Nasr City, Cairo</div>
+              <div class="hospital-tags">
+                <span class="ui-badge ui-badge-neutral">Orthopedics</span>
+                <span class="ui-badge ui-badge-neutral">Pediatrics</span>
+                <span class="ui-badge ui-badge-neutral">Blood bank</span>
+              </div>
+              <div class="hospital-meta">
+                <span><i class="bi bi-building me-1"></i>Departments & clinics</span>
+                <a href="hospital.html?id=al-shifa" class="ui-btn ui-btn-ghost ui-btn-sm">View <i class="bi bi-arrow-right"></i></a>
+              </div>
+            </div>
+          </article>
+
+          <article class="hospital-card" data-aos="fade-up" data-aos-delay="260">
+            <div class="hospital-cover">
+              <img src="assets/img/health/cardiology-1.webp" alt="City General Hospital" loading="lazy">
+              <span class="ui-badge ui-badge-info">Network hospital</span>
+            </div>
+            <div class="hospital-body">
+              <h3>City General Hospital</h3>
+              <div class="hospital-location"><i class="bi bi-geo-alt"></i> Maadi, Cairo</div>
+              <div class="hospital-tags">
+                <span class="ui-badge ui-badge-neutral">Oncology</span>
+                <span class="ui-badge ui-badge-neutral">Dermatology</span>
+                <span class="ui-badge ui-badge-neutral">Platelets</span>
+              </div>
+              <div class="hospital-meta">
+                <span><i class="bi bi-building me-1"></i>Departments & clinics</span>
+                <a href="hospital.html?id=city-general" class="ui-btn ui-btn-ghost ui-btn-sm">View <i class="bi bi-arrow-right"></i></a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section><!-- /Hospitals Section -->
+
+    <!-- Portals Section -->
+    <section id="portals" class="home-section section">
+      <div class="container" data-aos="fade-up">
+        <div class="section-head">
+          <span class="ui-kicker">Access</span>
+          <h2>Choose your portal</h2>
+          <p>Each role gets its own workspace and permissions. Preview the Phase 1 shell for every portal.</p>
+        </div>
+
+        <div class="portal-grid">
+          <a href="patient-dashboard.html" class="portal-card" data-aos="fade-up" data-aos-delay="100">
+            <div class="portal-icon"><i class="bi bi-person-heart"></i></div>
+            <h3>Patient</h3>
+            <p>Find care, book online slots, cancel bookings and keep your full medical record.</p>
+            <span class="portal-link">Open portal <i class="bi bi-arrow-right"></i></span>
+          </a>
+          <a href="reception-dashboard.html" class="portal-card" data-aos="fade-up" data-aos-delay="150">
+            <div class="portal-icon"><i class="bi bi-headset"></i></div>
+            <h3>Reception</h3>
+            <p>Today's board, offline bookings, patient registration and resource requests.</p>
+            <span class="portal-link">Open portal <i class="bi bi-arrow-right"></i></span>
+          </a>
+          <a href="nurse-dashboard.html" class="portal-card" data-aos="fade-up" data-aos-delay="200">
+            <div class="portal-icon"><i class="bi bi-heart-pulse"></i></div>
+            <h3>Nurse</h3>
+            <p>Hospital visits and uploading prescriptions, labs and radiology reports.</p>
+            <span class="portal-link">Open portal <i class="bi bi-arrow-right"></i></span>
+          </a>
+          <a href="admin-dashboard.html" class="portal-card" data-aos="fade-up" data-aos-delay="250">
+            <div class="portal-icon"><i class="bi bi-sliders"></i></div>
+            <h3>Admin</h3>
+            <p>Hospital setup, doctors, schedules, quotas, resources and oversight logs.</p>
+            <span class="portal-link">Open portal <i class="bi bi-arrow-right"></i></span>
+          </a>
+        </div>
+      </div>
+    </section><!-- /Portals Section -->
+
+  </main>
+
+  <footer id="footer" class="footer-16 footer position-relative">
+
+    <div class="container">
+
+      <div class="footer-main" data-aos="fade-up" data-aos-delay="100">
+        <div class="row align-items-start">
+
+          <div class="col-lg-5">
+            <div class="brand-section">
+              <a href="index.html" class="logo d-flex align-items-center mb-4">
+                <span class="sitename">Clinic</span>
+              </a>
+              <p class="brand-description">A connected hospital network for patients, reception teams, nurses and hospital administrators.</p>
+
+              <div class="contact-info mt-5">
+                <div class="contact-item">
+                  <i class="bi bi-hospital"></i>
+                  <span>Unified multi-hospital platform</span>
+                </div>
+                <div class="contact-item">
+                  <i class="bi bi-people"></i>
+                  <span>Patient · Reception · Nurse · Admin portals</span>
+                </div>
+                <div class="contact-item">
+                  <i class="bi bi-shield-check"></i>
+                  <span>Role-based privacy and hospital isolation</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-lg-7">
+            <div class="footer-nav-wrapper">
+              <div class="row">
+
+                <div class="col-6 col-lg-4">
+                  <div class="nav-column">
+                    <h6>Patients</h6>
+                    <nav class="footer-nav">
+                      <a href="search.html">Find Care</a>
+                      <a href="index.html#hospitals">Hospitals</a>
+                      <a href="compare.html">Compare Hospitals</a>
+                      <a href="patient-dashboard.html">Patient Portal</a>
+                    </nav>
+                  </div>
+                </div>
+
+                <div class="col-6 col-lg-4">
+                  <div class="nav-column">
+                    <h6>Hospital Staff</h6>
+                    <nav class="footer-nav">
+                      <a href="reception-dashboard.html">Reception Portal</a>
+                      <a href="nurse-dashboard.html">Nurse Portal</a>
+                      <a href="admin-dashboard.html">Admin Portal</a>
+                      <a href="admin-dashboard.html">Staff Sign In</a>
+                    </nav>
+                  </div>
+                </div>
+
+                <div class="col-6 col-lg-4">
+                  <div class="nav-column">
+                    <h6>Platform</h6>
+                    <nav class="footer-nav">
+                      <a href="404.html">404 Page</a>
+                    </nav>
+                  </div>
+                </div>
+
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+
+    <div class="footer-bottom">
+      <div class="container">
+        <div class="bottom-content" data-aos="fade-up" data-aos-delay="300">
+          <div class="row align-items-center">
+
+            <div class="col-lg-6">
+              <div class="copyright">
+                <p>© <span class="sitename">Clinic Network</span>. All rights reserved.</p>
+              </div>
+            </div>
+
+            <div class="col-lg-6">
+              <div class="legal-links">
+                <span>English (LTR)</span>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </footer>
+
+  <!-- Scroll Top -->
+  <a href="assistant.html" class="chat-launcher" aria-label="Open AI Assistant">
+    <i class="bi bi-chat-dots"></i><span>AI Assistant</span>
+  </a>
+  <a href="#!" id="scroll-top" class="scroll-top d-flex align-items-center justify-content-center"><i class="bi bi-arrow-up-short"></i></a>
+
+  <!-- Vendor JS Files -->
+  <script src="assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+  <script src="assets/vendor/aos/aos.js"></script>
+  <script src="assets/vendor/glightbox/js/glightbox.min.js"></script>
+  <script src="assets/vendor/purecounter/purecounter_vanilla.js"></script>
+  <script src="assets/vendor/swiper/swiper-bundle.min.js"></script>
+
+  <!-- Main JS File -->
+  <script src="assets/js/main.js"></script>
+  <script src="assets/js/app.js"></script>
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/auth.js"></script>
+  <script src="assets/js/public.js"></script>
+
+  <script src="assets/js/lang-switch.js"></script>
+
+</body>
+
+</html>

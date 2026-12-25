@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+
+<head>
+  <meta charset="utf-8">
+  <meta content="width=device-width, initial-scale=1.0" name="viewport">
+  <title>Profile & Security — Clinic Network</title>
+  <meta name="description" content="Manage your patient profile, identifiers and password.">
+
+  <link href="assets/img/favicon.png" rel="icon">
+  <link href="assets/img/apple-touch-icon.png" rel="apple-touch-icon">
+
+  <link href="https://fonts.googleapis.com" rel="preconnect">
+  <link href="https://fonts.gstatic.com" rel="preconnect" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&family=Montserrat:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Lato:ital,wght@0,100;0,300;0,400;0,700;0,900;1,100;1,300;1,400;1,700;1,900&display=swap" rel="stylesheet">
+
+  <link href="assets/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+  <link href="assets/vendor/bootstrap-icons/bootstrap-icons.css" rel="stylesheet">
+  <link href="assets/css/app.css" rel="stylesheet">
+</head>
+
+<body class="app-body" data-page="patient-profile">
+
+  <div class="app-shell" id="appShell">
+    <aside class="app-sidebar" id="patientSidebar" aria-label="Patient portal navigation"></aside>
+    <div class="sidebar-backdrop" data-sidebar-close></div>
+
+    <div class="app-main">
+      <header class="app-topbar" id="patientTopbar"></header>
+      <main class="app-content">
+        <div class="app-page">
+
+          <div class="app-page-head">
+            <div>
+              <h2>Profile & Security</h2>
+              <p>Manage your personal details, sign-in identifiers and password.</p>
+            </div>
+          </div>
+
+          <div class="ui-alert ui-alert-info" style="margin-bottom:18px">
+            <i class="bi bi-shield-lock"></i>
+            <div>
+              <strong>Identifier verification:</strong> your mobile number and national ID are unique sign-in identifiers and link your hospital records automatically.
+              In this prototype, changes are saved immediately; in production, ownership verification is required before changing an identifier.
+            </div>
+          </div>
+
+          <div class="profile-grid">
+
+            <div class="ui-card">
+              <div class="ui-card-header">
+                <div>
+                  <h3 class="ui-card-title">Personal details</h3>
+                  <p class="ui-card-subtitle">At least one of mobile number or national ID is required.</p>
+                </div>
+              </div>
+              <div class="ui-card-body">
+                <div id="profileAlert" aria-live="polite"></div>
+                <form id="profileForm" novalidate>
+                  <div class="ui-field">
+                    <label class="ui-label" for="profileName">Full name</label>
+                    <input class="ui-input" id="profileName" name="name" type="text" autocomplete="name">
+                    <span class="ui-error" id="profileNameError" aria-live="polite"></span>
+                  </div>
+                  <div class="ui-field">
+                    <label class="ui-label" for="profileMobile">Mobile number</label>
+                    <input class="ui-input" id="profileMobile" name="mobile" type="tel" inputmode="numeric" autocomplete="tel" placeholder="01xxxxxxxxx">
+                    <span class="ui-error" id="profileMobileError" aria-live="polite"></span>
+                  </div>
+                  <div class="ui-field">
+                    <label class="ui-label" for="profileNationalId">National ID <span class="ui-optional">(optional if mobile is set)</span></label>
+                    <input class="ui-input" id="profileNationalId" name="nationalId" type="text" inputmode="numeric" placeholder="14-digit national ID">
+                    <span class="ui-error" id="profileNationalIdError" aria-live="polite"></span>
+                  </div>
+                  <button type="button" class="ui-btn ui-btn-primary" id="profileSaveBtn"><i class="bi bi-check2-circle"></i> Save changes</button>
+                </form>
+              </div>
+            </div>
+
+            <div class="ui-card">
+              <div class="ui-card-header">
+                <div>
+                  <h3 class="ui-card-title">Change password</h3>
+                  <p class="ui-card-subtitle">Use at least 8 characters with letters and numbers.</p>
+                </div>
+              </div>
+              <div class="ui-card-body">
+                <div id="passwordAlert" aria-live="polite"></div>
+                <form id="passwordForm" novalidate>
+                  <div class="ui-field">
+                    <label class="ui-label" for="profileCurrentPassword">Current password</label>
+                    <div class="password-wrap">
+                      <input class="ui-input" id="profileCurrentPassword" type="password" autocomplete="current-password" placeholder="Enter current password">
+                      <button type="button" class="password-toggle" data-toggle-password="profileCurrentPassword" aria-label="Show password"><i class="bi bi-eye" aria-hidden="true"></i></button>
+                    </div>
+                    <span class="ui-error" id="profileCurrentError" aria-live="polite"></span>
+                  </div>
+                  <div class="ui-field">
+                    <label class="ui-label" for="profileNewPassword">New password</label>
+                    <div class="password-wrap">
+                      <input class="ui-input" id="profileNewPassword" type="password" autocomplete="new-password" placeholder="At least 8 characters with letters and numbers">
+                      <button type="button" class="password-toggle" data-toggle-password="profileNewPassword" aria-label="Show password"><i class="bi bi-eye" aria-hidden="true"></i></button>
+                    </div>
+                    <span class="ui-error" id="profileNewError" aria-live="polite"></span>
+                  </div>
+                  <div class="ui-field">
+                    <label class="ui-label" for="profileConfirmPassword">Confirm new password</label>
+                    <div class="password-wrap">
+                      <input class="ui-input" id="profileConfirmPassword" type="password" autocomplete="new-password" placeholder="Re-enter new password">
+                      <button type="button" class="password-toggle" data-toggle-password="profileConfirmPassword" aria-label="Show password"><i class="bi bi-eye" aria-hidden="true"></i></button>
+                    </div>
+                    <span class="ui-error" id="profileConfirmError" aria-live="polite"></span>
+                  </div>
+                  <button type="button" class="ui-btn ui-btn-primary" id="passwordSaveBtn"><i class="bi bi-shield-check"></i> Update password</button>
+                </form>
+              </div>
+            </div>
+
+          </div>
+
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script src="assets/js/app.js"></script>
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/auth.js"></script>
+  <script src="assets/js/audit.js"></script>
+  <script src="assets/js/patient-notifications.js"></script>
+  <script src="assets/js/patient.js"></script>
+
+  <script src="assets/js/lang-switch.js"></script>
+
+</body>
+
+</html>

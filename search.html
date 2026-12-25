@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+  <meta charset="utf-8">
+  <meta content="width=device-width, initial-scale=1.0" name="viewport">
+  <title>ابحث عن رعاية — شبكة كلينك</title>
+  <meta name="description" content="بحث hospitals, clinics and doctors across the شبكة كلينك by specialty, name or area.">
+
+  <link href="assets/img/favicon.png" rel="icon">
+  <link href="assets/img/apple-touch-icon.png" rel="apple-touch-icon">
+
+  <link href="https://fonts.googleapis.com" rel="preconnect">
+  <link href="https://fonts.gstatic.com" rel="preconnect" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&family=Montserrat:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Lato:ital,wght@0,100;0,300;0,400;0,700;0,900;1,100;1,300;1,400;1,700;1,900&display=swap" rel="stylesheet">
+
+  <link href="assets/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+  <link href="assets/vendor/bootstrap-icons/bootstrap-icons.css" rel="stylesheet">
+  <link href="assets/vendor/aos/aos.css" rel="stylesheet">
+
+  <link href="assets/css/main.css" rel="stylesheet">
+  <link href="assets/css/app.css" rel="stylesheet">
+  <link href="assets/css/rtl.css" rel="stylesheet">
+</head>
+
+<body class="search-page" data-page="search">
+
+  <header id="header" class="header fixed-top">
+
+    <div class="topbar d-flex align-items-center dark-background">
+      <div class="container d-flex align-items-center justify-content-between">
+        <div class="contact-info d-flex align-items-center">
+          <i class="bi bi-hospital d-flex align-items-center"><span>شبكة المستشفيات الموحدة</span></i>
+        </div>
+        <div class="topbar-actions d-none d-md-flex align-items-center">
+        </div>
+      </div>
+    </div>
+
+    <div class="branding d-flex align-items-center">
+      <div class="container position-relative d-flex align-items-center justify-content-between">
+        <a href="index.html" class="logo d-flex align-items-center">
+          <span class="sitename">كلينك</span>
+        </a>
+
+        <nav id="navmenu" class="navmenu">
+          <ul>
+            <li><a href="index.html">الرئيسية</a></li>
+            <li><a href="search.html" class="active">ابحث عن رعاية</a></li>
+            <li><a href="compare.html">المقارنة</a></li>
+            <li class="dropdown"><a href="#!"><span>البوابات</span> <i class="bi bi-chevron-down toggle-dropdown"></i></a>
+              <ul>
+                <li><a href="patient-dashboard.html">بوابة المريض</a></li>
+                <li><a href="reception-dashboard.html">بوابة الاستقبال</a></li>
+                <li><a href="nurse-dashboard.html">بوابة التمريض</a></li>
+                <li><a href="admin-dashboard.html">بوابة الإدارة</a></li>
+              </ul>
+            </li>
+            <li><a href="register.html" data-auth-register>إنشاء حساب</a></li>
+            <li><a href="login.html" class="nav-cta" data-auth-cta>تسجيل الدخول</a></li>
+          </ul>
+          <i class="mobile-nav-toggle d-xl-none bi bi-list"></i>
+        </nav>
+      </div>
+    </div>
+
+  </header>
+
+  <main class="main">
+
+    <section class="page-hero">
+      <div class="container">
+        <nav class="breadcrumb-trail" aria-label="مسار التنقل">
+          <a href="index.html">الرئيسية</a><span>/</span><span aria-current="page">ابحث عن رعاية</span>
+        </nav>
+        <h1>ابحث عن رعاية في الشبكة</h1>
+        <p>ابحث في المستشفيات والعيادات والدكاترة بالتخصص أو الاسم أو المنطقة. اسمح بالموقع أو اختر منطقتك يدويًا للترتيب حسب المسافة.</p>
+      </div>
+    </section>
+
+    <section class="search-section">
+      <div class="container">
+        <div class="search-layout">
+
+          <aside class="search-filters" aria-label="فلاتر البحث">
+            <div class="ui-card">
+              <div class="ui-card-header">
+                <div>
+                  <h2 class="ui-card-title">الفلاتر</h2>
+                  <p class="ui-card-subtitle">حسّن بحثك</p>
+                </div>
+                <button class="ui-btn ui-btn-ghost ui-btn-sm" type="button" id="clearFilters">إعادة ضبط</button>
+              </div>
+              <div class="ui-card-body ds-stack">
+                <div class="ui-field">
+                  <label class="ui-label" for="f-q">بحث</label>
+                  <input class="ui-input" id="f-q" type="search" placeholder="دكتور أو تخصص أو مستشفى" autocomplete="off">
+                </div>
+                <div class="ui-field">
+                  <label class="ui-label" for="f-specialty">التخصص</label>
+                  <select class="ui-select" id="f-specialty"></select>
+                </div>
+                <div class="ui-field">
+                  <label class="ui-label" for="f-area">المنطقة</label>
+                  <select class="ui-select" id="f-area"></select>
+                </div>
+                <div class="ui-field">
+                  <label class="ui-label" for="f-sort">الترتيب حسب</label>
+                  <select class="ui-select" id="f-sort">
+                    <option value="recommended" selected>الأكثر ملاءمة</option>
+                    <option value="nearest">الأقرب</option>
+                    <option value="availability">الأكثر توفرًا</option>
+                  </select>
+                </div>
+                <button class="ui-btn ui-btn-secondary ui-btn-sm ui-btn-block" type="button" id="useLocationBtn">
+                  <i class="bi bi-crosshair"></i> استخدم موقعي
+                </button>
+                <p class="ui-help" id="locationStatus">اسمح بالوصول للموقع أو اختر منطقتك يدويًا. موقعك يُستخدم لهذا البحث فقط ولا يتم تخزينه.</p>
+              </div>
+            </div>
+          </aside>
+
+          <div class="search-results-area">
+            <div class="search-results-head">
+              <div>
+                <h2 id="resultsTitle">نتائج البحث</h2>
+                <p id="resultsSummary" aria-live="polite"></p>
+              </div>
+              <a href="compare.html" class="ui-btn ui-btn-secondary ui-btn-sm"><i class="bi bi-columns-gap"></i> مقارنة المستشفيات</a>
+            </div>
+
+            <div class="ui-tabs" id="resultTabs" role="tablist" aria-label="نوع النتائج">
+              <button class="ui-tab active" type="button" role="tab" aria-selected="true" data-result-tab="all">الكل <span class="ui-badge ui-badge-neutral ui-badge-sm" data-count="all">0</span></button>
+              <button class="ui-tab" type="button" role="tab" aria-selected="false" data-result-tab="hospitals">المستشفيات <span class="ui-badge ui-badge-neutral ui-badge-sm" data-count="hospitals">0</span></button>
+              <button class="ui-tab" type="button" role="tab" aria-selected="false" data-result-tab="doctors">الدكاترة <span class="ui-badge ui-badge-neutral ui-badge-sm" data-count="doctors">0</span></button>
+            </div>
+
+            <div id="resultsContainer" aria-live="polite"></div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer id="footer" class="footer-16 footer position-relative">
+    <div class="footer-bottom" style="border-top:0">
+      <div class="container">
+        <div class="bottom-content">
+          <div class="row align-items-center">
+            <div class="col-lg-6">
+              <div class="copyright">
+                <p>© <span class="sitename">شبكة كلينك</span>. جميع الحقوق محفوظة.</p>
+              </div>
+            </div>
+            <div class="col-lg-6">
+              <div class="legal-links">
+                <a href="index.html">الرئيسية</a>
+                <a href="search.html">ابحث عن رعاية</a>
+                <a href="compare.html">المقارنة</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <a href="assistant.html" class="chat-launcher" aria-label="فتح المساعد الذكي">
+    <i class="bi bi-chat-dots"></i><span>المساعد الذكي</span>
+  </a>
+  <a href="#!" id="scroll-top" class="scroll-top d-flex align-items-center justify-content-center"><i class="bi bi-arrow-up-short"></i></a>
+
+  <script src="assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+  <script src="assets/vendor/aos/aos.js"></script>
+  <script src="assets/vendor/glightbox/js/glightbox.min.js"></script>
+  <script src="assets/vendor/purecounter/purecounter_vanilla.js"></script>
+  <script src="assets/vendor/swiper/swiper-bundle.min.js"></script>
+  <script src="assets/js/main.js"></script>
+  <script src="assets/js/app.js"></script>
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/auth.js"></script>
+  <script src="assets/js/public.js"></script>
+
+  <script src="assets/js/lang-switch.js"></script>
+
+</body>
+
+</html>

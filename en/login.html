@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+
+<head>
+  <meta charset="utf-8">
+  <meta content="width=device-width, initial-scale=1.0" name="viewport">
+  <title>Login — Clinic Network</title>
+  <meta name="description" content="Login to your Clinic Network patient or staff account.">
+
+  <link href="assets/img/favicon.png" rel="icon">
+  <link href="assets/img/apple-touch-icon.png" rel="apple-touch-icon">
+
+  <link href="https://fonts.googleapis.com" rel="preconnect">
+  <link href="https://fonts.gstatic.com" rel="preconnect" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&family=Montserrat:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Lato:ital,wght@0,100;0,300;0,400;0,700;0,900;1,100;1,300;1,400;1,700;1,900&display=swap" rel="stylesheet">
+
+  <link href="assets/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+  <link href="assets/vendor/bootstrap-icons/bootstrap-icons.css" rel="stylesheet">
+  <link href="assets/css/app.css" rel="stylesheet">
+</head>
+
+<body class="auth-body" data-page="login">
+
+  <div class="auth-shell">
+
+    <aside class="auth-brand-panel">
+      <a href="index.html" class="auth-logo">
+        <span class="brand-mark"><i class="bi bi-hospital" aria-hidden="true"></i></span>
+        <span>Clinic<small>Network Portal</small></span>
+      </a>
+      <div class="auth-brand-copy">
+        <span class="ui-kicker" style="color:#9cc0ff">Secure access</span>
+        <h1>One account, every hospital in the network.</h1>
+        <p>Book online appointments, keep your medical record in one place and stay connected with every hospital in the network.</p>
+        <ul class="auth-points">
+          <li><i class="bi bi-calendar2-check" aria-hidden="true"></i><span>Reserve available online slots and manage your bookings.</span></li>
+          <li><i class="bi bi-folder2-open" aria-hidden="true"></i><span>See all your visits, prescriptions, labs and radiology reports.</span></li>
+          <li><i class="bi bi-shield-lock" aria-hidden="true"></i><span>Role-based access keeps your medical data private.</span></li>
+        </ul>
+      </div>
+      <p class="auth-brand-foot">© 2026 Clinic Network. Prototype authentication for demonstration.</p>
+    </aside>
+
+    <main class="auth-main">
+      <div class="auth-card">
+        <div class="auth-card-head">
+          <span class="ui-kicker">Welcome back</span>
+          <h2>Sign in to your account</h2>
+          <p>Use your mobile number or national ID. Hospital staff can use their work email.</p>
+        </div>
+
+        <div id="loginAlert" aria-live="polite"></div>
+
+        <form id="loginForm" novalidate>
+          <div class="ui-field">
+            <label class="ui-label" for="loginIdentifier">Mobile number, national ID or staff email</label>
+            <input class="ui-input" id="loginIdentifier" name="identifier" type="text" autocomplete="username" placeholder="e.g. 01000000001" required>
+          </div>
+          <div class="ui-field">
+            <div class="auth-row" style="margin:0 0 2px">
+              <label class="ui-label" for="loginPassword">Password</label>
+            </div>
+            <div class="password-wrap">
+              <input class="ui-input" id="loginPassword" name="password" type="password" autocomplete="current-password" placeholder="Enter your password" required>
+              <button type="button" class="password-toggle" data-toggle-password="loginPassword" aria-label="Show password"><i class="bi bi-eye" aria-hidden="true"></i></button>
+            </div>
+          </div>
+          <div class="auth-row">
+            <span class="ui-help">Sessions end after 30 minutes of inactivity.</span>
+            <a href="forgot-password.html">Forgot password?</a>
+          </div>
+          <button type="button" class="ui-btn ui-btn-primary ui-btn-block" id="loginSubmit">
+            <i class="bi bi-box-arrow-in-right"></i> Login
+          </button>
+        </form>
+
+        <div class="auth-divider"><span>New patient?</span></div>
+        <a href="register.html" class="ui-btn ui-btn-secondary ui-btn-block" data-auth-register>
+          <i class="bi bi-person-plus"></i> Create patient account
+        </a>
+
+        <div class="demo-accounts">
+          <div class="demo-accounts-head"><span>Prototype demo accounts</span><i class="bi bi-info-circle" aria-hidden="true"></i></div>
+          <div class="demo-accounts-grid">
+            <button type="button" class="demo-account-btn" data-demo-fill="patient">
+              <strong>Patient</strong>
+              <small>01000000001 · Patient@123</small>
+            </button>
+            <button type="button" class="demo-account-btn" data-demo-fill="reception">
+              <strong>Reception staff</strong>
+              <small>reception@nilecare.test · Staff@123</small>
+            </button>
+            <button type="button" class="demo-account-btn" data-demo-fill="nurse">
+              <strong>Nurse</strong>
+              <small>nurse@nilecare.test · Staff@123</small>
+            </button>
+            <button type="button" class="demo-account-btn" data-demo-fill="admin">
+              <strong>Admin</strong>
+              <small>admin@nilecare.test · Staff@123</small>
+            </button>
+          </div>
+          <p class="demo-note">Click a demo account to fill its credentials, then press Sign In. Accounts are stored locally in this browser for the prototype only.<br><strong>Other hospital reception accounts:</strong> reception@alshifa.test · reception@citygeneral.test (password Staff@123)<br><strong>Suspended patient demo (online booking paused):</strong> 01000000002 · Patient@123</p>
+        </div>
+      </div>
+
+      <a href="index.html" class="auth-back"><i class="bi bi-arrow-left" aria-hidden="true"></i> Back to Home</a>
+    </main>
+
+  </div>
+
+  <script src="assets/js/app.js"></script>
+  <script src="assets/js/auth.js"></script>
+  <script src="assets/js/public.js"></script>
+
+  <script src="assets/js/lang-switch.js"></script>
+
+</body>
+
+</html>

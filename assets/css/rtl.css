@@ -1,0 +1,181 @@
+/* Clinic Network — Arabic / RTL layer */
+@import url("https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap");
+
+:root {
+  --default-font: "IBM Plex Sans Arabic", "Tajawal", Tahoma, "Segoe UI", sans-serif;
+  --heading-font: "IBM Plex Sans Arabic", "Tajawal", Tahoma, "Segoe UI", sans-serif;
+  --nav-font: "IBM Plex Sans Arabic", "Tajawal", Tahoma, "Segoe UI", sans-serif;
+  --ui-font-body: "IBM Plex Sans Arabic", "Tajawal", Tahoma, "Segoe UI", sans-serif;
+  --ui-font-heading: "IBM Plex Sans Arabic", "Tajawal", Tahoma, "Segoe UI", sans-serif;
+  --ui-font-nav: "IBM Plex Sans Arabic", "Tajawal", Tahoma, "Segoe UI", sans-serif;
+}
+
+html[dir="rtl"] body,
+html[dir="rtl"] button,
+html[dir="rtl"] input,
+html[dir="rtl"] select,
+html[dir="rtl"] textarea {
+  font-family: "IBM Plex Sans Arabic", "Tajawal", Tahoma, "Segoe UI", sans-serif;
+  letter-spacing: 0;
+}
+
+html[dir="rtl"] body { line-height: 1.7; }
+
+/* Arabic should not be uppercased or letter-spaced */
+html[dir="rtl"] * { letter-spacing: 0 !important; }
+html[dir="rtl"] .ui-kicker,
+html[dir="rtl"] .app-brand .brand-text small,
+html[dir="rtl"] .app-role-preview .ui-label,
+html[dir="rtl"] .app-nav-section,
+html[dir="rtl"] .ui-label,
+html[dir="rtl"] .ui-badge,
+html[dir="rtl"] .ui-table th,
+html[dir="rtl"] .booking-date-month,
+html[dir="rtl"] .booking-number span,
+html[dir="rtl"] .auth-logo small,
+html[dir="rtl"] .demo-accounts-head,
+html[dir="rtl"] .ds-block-title,
+html[dir="rtl"] .footer h6,
+html[dir="rtl"] .compare-table th[scope="row"],
+html[dir="rtl"] .chat-values th,
+html[dir="rtl"] .quota-head,
+html[dir="rtl"] .topbar,
+html[dir="rtl"] .navmenu a {
+  text-transform: none !important;
+}
+
+/* Mirror directional icons only */
+html[dir="rtl"] .bi-arrow-right,
+html[dir="rtl"] .bi-arrow-left,
+html[dir="rtl"] .bi-arrow-right-short,
+html[dir="rtl"] .bi-arrow-left-short,
+html[dir="rtl"] .bi-chevron-right,
+html[dir="rtl"] .bi-chevron-left,
+html[dir="rtl"] .bi-box-arrow-right,
+html[dir="rtl"] .bi-box-arrow-left,
+html[dir="rtl"] .bi-send,
+html[dir="rtl"] .bi-reply,
+html[dir="rtl"] .bi-arrow-left-right,
+html[dir="rtl"] .bi-arrow-return-right,
+html[dir="rtl"] .bi-arrow-90deg-right,
+html[dir="rtl"] .bi-arrow-90deg-left {
+  display: inline-block;
+  transform: scaleX(-1);
+}
+html[dir="rtl"] .chat-result-arrow { margin-left: 0; margin-right: auto; transform: scaleX(-1); }
+html[dir="rtl"] .ui-btn:hover,
+html[dir="rtl"] .request-card:hover,
+html[dir="rtl"] .card:hover { transform: none; }
+
+/* App shell */
+html[dir="rtl"] .app-sidebar { border-right: 0; border-left: 1px solid var(--ui-border); }
+html[dir="rtl"] .app-main { margin-left: 0; margin-right: 268px; }
+html[dir="rtl"] .app-nav-link .ui-badge { margin-left: 0; margin-right: auto; }
+html[dir="rtl"] .icon-btn .icon-count { right: auto; left: -5px; }
+html[dir="rtl"] .user-meta { text-align: right; }
+html[dir="rtl"] .user-menu-list { right: auto; left: 0; }
+html[dir="rtl"] .user-menu-list a,
+html[dir="rtl"] .user-menu-list button { text-align: right; }
+
+@media (max-width: 991px) {
+  html[dir="rtl"] .app-sidebar { transform: translateX(100%); }
+  html[dir="rtl"] .app-shell.sidebar-open .app-sidebar { transform: translateX(0); }
+  html[dir="rtl"] .app-main { margin-right: 0; }
+}
+
+/* Forms */
+html[dir="rtl"] .ui-input,
+html[dir="rtl"] .ui-select,
+html[dir="rtl"] .ui-textarea { text-align: right; }
+html[dir="rtl"] .ui-select {
+  background-position: left 12px center;
+  padding-right: 14px;
+  padding-left: 34px;
+}
+html[dir="rtl"] .home-search .ui-select { padding-right: 12px; padding-left: 32px; }
+html[dir="rtl"] .app-role-preview .ui-select { padding-right: 11px; padding-left: 32px; }
+html[dir="rtl"] .password-wrap .ui-input { padding-right: 14px; padding-left: 44px; }
+html[dir="rtl"] .password-toggle { right: auto; left: 6px; }
+html[dir="rtl"] .ui-input::placeholder,
+html[dir="rtl"] .ui-textarea::placeholder { text-align: right; }
+
+/* Toasts */
+html[dir="rtl"] .ui-toast-stack { right: auto; left: 20px; }
+html[dir="rtl"] .ui-toast { border-left: 1px solid var(--ui-border); border-right: 4px solid var(--ui-accent); }
+html[dir="rtl"] .ui-toast.is-success { border-left-color: var(--ui-border); border-right-color: var(--ui-success); }
+html[dir="rtl"] .ui-toast.is-warning { border-left-color: var(--ui-border); border-right-color: var(--ui-warning); }
+html[dir="rtl"] .ui-toast.is-danger,
+html[dir="rtl"] .ui-toast.is-emergency { border-left-color: var(--ui-border); border-right-color: var(--ui-danger); }
+html[dir="rtl"] .ui-toast-close { margin-left: 0; margin-right: auto; }
+
+/* Tables / timeline */
+html[dir="rtl"] .ui-table th,
+html[dir="rtl"] .ui-table td { text-align: right; }
+html[dir="rtl"] .ui-table .ui-cell-num { text-align: left; }
+html[dir="rtl"] .ui-timeline { padding-left: 0; padding-right: 26px; }
+html[dir="rtl"] .ui-timeline::before { left: auto; right: 8px; }
+html[dir="rtl"] .ui-timeline-dot { left: auto; right: -24px; }
+html[dir="rtl"] .booking-date { border-right: 0; border-left: 1px solid var(--ui-border); }
+html[dir="rtl"] .booking-success-grid { text-align: right; }
+html[dir="rtl"] .booking-actions .ui-btn,
+html[dir="rtl"] .ui-card-footer { justify-content: flex-start; }
+html[dir="rtl"] .record-visit-item { text-align: right; padding: 12px 30px 12px 12px; }
+html[dir="rtl"] .record-visit-dot { left: auto; right: 12px; }
+html[dir="rtl"] .chat-values th { text-align: right; }
+html[dir="rtl"] .chat-msg.is-bot .chat-bubble { border-radius: 16px 4px 16px 16px; }
+html[dir="rtl"] .chat-msg.is-user .chat-bubble { border-radius: 4px 16px 16px 16px; }
+html[dir="rtl"] .request-card.is-emergency { border-left: 0; border-right: 4px solid var(--ui-emergency); }
+html[dir="rtl"] .request-open, html[dir="rtl"] .competing-bottom small { margin-left: 0; margin-right: auto; }
+html[dir="rtl"] .notification-item.is-unread { border-left: 0; border-right: 4px solid var(--ui-accent); }
+html[dir="rtl"] .notification-item.is-emergency.is-unread { border-left-color: var(--ui-border); border-right-color: var(--ui-emergency); }
+html[dir="rtl"] .notification-item.is-warning.is-unread { border-left-color: var(--ui-border); border-right-color: #d97706; }
+html[dir="rtl"] .quota-row span[data-q-total] { padding-left: 0; padding-right: 6px; }
+
+/* Home / public */
+html[dir="rtl"] .home-hero .floating-card.feature-card { left: auto; right: 20px; }
+html[dir="rtl"] .hospital-cover .ui-badge { left: auto; right: 12px; }
+html[dir="rtl"] .navmenu a i,
+html[dir="rtl"] .navmenu a:focus i { margin-left: 0; margin-right: 5px; }
+html[dir="rtl"] .navmenu .dropdown ul { left: auto; right: 14px; }
+html[dir="rtl"] .navmenu .dropdown .dropdown ul { left: auto; right: -90%; }
+html[dir="rtl"] .navmenu .dropdown .dropdown:hover > ul { left: auto; right: -100%; }
+html[dir="rtl"] .header .navmenu .nav-cta { margin-left: 0; margin-right: 8px; }
+html[dir="rtl"] .mobile-nav-toggle { margin-right: 0; margin-left: 10px; }
+html[dir="rtl"] .mobile-nav-active .mobile-nav-toggle { right: auto; left: 15px; margin-left: 0; }
+html[dir="rtl"] .compare-table th[scope="row"] {
+  left: auto;
+  right: 0;
+  border-right: 0;
+  border-left: 1px solid var(--ui-border);
+  text-align: right;
+}
+html[dir="rtl"] .compare-list i { margin-right: 0; margin-left: 4px; }
+html[dir="rtl"] .footer .social-links a,
+html[dir="rtl"] .footer-nav a { text-align: right; }
+html[dir="rtl"] .auth-brand-panel::before { right: auto; left: -140px; }
+html[dir="rtl"] .auth-brand-panel::after { left: auto; right: -100px; }
+html[dir="rtl"] .demo-account-btn { text-align: right; }
+
+@media (max-width: 768px) {
+  html[dir="rtl"] .home-hero .floating-card.feature-card { left: auto; right: 10px; }
+}
+@media (max-width: 576px) {
+  html[dir="rtl"] .booking-date { border-left: 0; border-bottom: 1px solid var(--ui-border); }
+}
+@media (max-width: 991px) {
+  html[dir="rtl"] .chat-launcher { right: auto; left: 16px; }
+  html[dir="rtl"] .chat-launcher span { display: none; }
+}
+
+/* Keep identifiers / phones / emails readable inside Arabic text */
+html[dir="rtl"] .demo-account-btn,
+html[dir="rtl"] a[href^="tel:"],
+html[dir="rtl"] a[href^="mailto:"],
+html[dir="rtl"] code,
+html[dir="rtl"] .bdi-ltr {
+  direction: ltr;
+  unicode-bidi: isolate;
+  display: inline-block;
+}
+html[dir="rtl"] .demo-account-btn { display: block; text-align: right; }
+html[dir="rtl"] p, html[dir="rtl"] li { line-height: 1.75; }

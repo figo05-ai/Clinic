@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+  <meta charset="utf-8">
+  <meta content="width=device-width, initial-scale=1.0" name="viewport">
+  <title>الملف الشخصي والأمان — شبكة كلينك</title>
+  <meta name="description" content="Manage your patient profile, identifiers and password.">
+
+  <link href="assets/img/favicon.png" rel="icon">
+  <link href="assets/img/apple-touch-icon.png" rel="apple-touch-icon">
+
+  <link href="https://fonts.googleapis.com" rel="preconnect">
+  <link href="https://fonts.gstatic.com" rel="preconnect" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&family=Montserrat:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Lato:ital,wght@0,100;0,300;0,400;0,700;0,900;1,100;1,300;1,400;1,700;1,900&display=swap" rel="stylesheet">
+
+  <link href="assets/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+  <link href="assets/vendor/bootstrap-icons/bootstrap-icons.css" rel="stylesheet">
+  <link href="assets/css/app.css" rel="stylesheet">
+  <link href="assets/css/rtl.css" rel="stylesheet">
+</head>
+
+<body class="app-body" data-page="patient-profile">
+
+  <div class="app-shell" id="appShell">
+    <aside class="app-sidebar" id="patientSidebar" aria-label="تنقل بوابة المريض"></aside>
+    <div class="sidebar-backdrop" data-sidebar-close></div>
+
+    <div class="app-main">
+      <header class="app-topbar" id="patientTopbar"></header>
+      <main class="app-content">
+        <div class="app-page">
+
+          <div class="app-page-head">
+            <div>
+              <h2>الملف الشخصي والأمان</h2>
+              <p>إدارة بياناتك الشخصية ومعرّفات الدخول وكلمة المرور.</p>
+            </div>
+          </div>
+
+          <div class="ui-alert ui-alert-info" style="margin-bottom:18px">
+            <i class="bi bi-shield-lock"></i>
+            <div>
+              <strong>تأكيد الهوية:</strong> رقم موبايلك ورقمك القومي معرّفات دخول فريدة وتربط سجلاتك في المستشفيات تلقائيًا.
+              في البروتوتايب ده، التعديلات بتتحفظ فورًا؛ وفي الإنتاج، تأكيد الملكية مطلوب قبل تغيير أي معرّف.
+            </div>
+          </div>
+
+          <div class="profile-grid">
+
+            <div class="ui-card">
+              <div class="ui-card-header">
+                <div>
+                  <h3 class="ui-card-title">البيانات الشخصية</h3>
+                  <p class="ui-card-subtitle">لازم رقم موبايل أو رقم قومي على الأقل.</p>
+                </div>
+              </div>
+              <div class="ui-card-body">
+                <div id="profileAlert" aria-live="polite"></div>
+                <form id="profileForm" novalidate>
+                  <div class="ui-field">
+                    <label class="ui-label" for="profileName">الاسم الكامل</label>
+                    <input class="ui-input" id="profileName" name="name" type="text" autocomplete="name">
+                    <span class="ui-error" id="profileNameError" aria-live="polite"></span>
+                  </div>
+                  <div class="ui-field">
+                    <label class="ui-label" for="profileMobile">رقم الموبايل</label>
+                    <input class="ui-input" id="profileMobile" name="mobile" type="tel" inputmode="numeric" autocomplete="tel" placeholder="01xxxxxxxxx">
+                    <span class="ui-error" id="profileMobileError" aria-live="polite"></span>
+                  </div>
+                  <div class="ui-field">
+                    <label class="ui-label" for="profileNationalId">الرقم القومي <span class="ui-optional">(اختياري لو الموبايل متسجل)</span></label>
+                    <input class="ui-input" id="profileNationalId" name="nationalId" type="text" inputmode="numeric" placeholder="الرقم القومي (14 رقمًا)">
+                    <span class="ui-error" id="profileNationalIdError" aria-live="polite"></span>
+                  </div>
+                  <button type="button" class="ui-btn ui-btn-primary" id="profileSaveBtn"><i class="bi bi-check2-circle"></i> حفظ التغييرات</button>
+                </form>
+              </div>
+            </div>
+
+            <div class="ui-card">
+              <div class="ui-card-header">
+                <div>
+                  <h3 class="ui-card-title">تغيير كلمة المرور</h3>
+                  <p class="ui-card-subtitle">استخدم 8 أحرف على الأقل مع حروف وأرقام.</p>
+                </div>
+              </div>
+              <div class="ui-card-body">
+                <div id="passwordAlert" aria-live="polite"></div>
+                <form id="passwordForm" novalidate>
+                  <div class="ui-field">
+                    <label class="ui-label" for="profileCurrentPassword">كلمة المرور الحالية</label>
+                    <div class="password-wrap">
+                      <input class="ui-input" id="profileCurrentPassword" type="password" autocomplete="current-password" placeholder="أدخل كلمة المرور الحالية">
+                      <button type="button" class="password-toggle" data-toggle-password="profileCurrentPassword" aria-label="إظهار كلمة المرور"><i class="bi bi-eye" aria-hidden="true"></i></button>
+                    </div>
+                    <span class="ui-error" id="profileCurrentError" aria-live="polite"></span>
+                  </div>
+                  <div class="ui-field">
+                    <label class="ui-label" for="profileNewPassword">كلمة المرور الجديدة</label>
+                    <div class="password-wrap">
+                      <input class="ui-input" id="profileNewPassword" type="password" autocomplete="new-password" placeholder="8 أحرف على الأقل مع حروف وأرقام">
+                      <button type="button" class="password-toggle" data-toggle-password="profileNewPassword" aria-label="إظهار كلمة المرور"><i class="bi bi-eye" aria-hidden="true"></i></button>
+                    </div>
+                    <span class="ui-error" id="profileNewError" aria-live="polite"></span>
+                  </div>
+                  <div class="ui-field">
+                    <label class="ui-label" for="profileConfirmPassword">تأكيد كلمة المرور الجديدة</label>
+                    <div class="password-wrap">
+                      <input class="ui-input" id="profileConfirmPassword" type="password" autocomplete="new-password" placeholder="أعد كتابة كلمة المرور الجديدة">
+                      <button type="button" class="password-toggle" data-toggle-password="profileConfirmPassword" aria-label="إظهار كلمة المرور"><i class="bi bi-eye" aria-hidden="true"></i></button>
+                    </div>
+                    <span class="ui-error" id="profileConfirmError" aria-live="polite"></span>
+                  </div>
+                  <button type="button" class="ui-btn ui-btn-primary" id="passwordSaveBtn"><i class="bi bi-shield-check"></i> تحديث كلمة المرور</button>
+                </form>
+              </div>
+            </div>
+
+          </div>
+
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script src="assets/js/app.js"></script>
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/auth.js"></script>
+  <script src="assets/js/audit.js"></script>
+  <script src="assets/js/patient-notifications.js"></script>
+  <script src="assets/js/patient.js"></script>
+
+  <script src="assets/js/lang-switch.js"></script>
+
+</body>
+
+</html>
